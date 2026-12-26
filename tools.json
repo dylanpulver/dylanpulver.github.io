@@ -1,0 +1,410 @@
+{
+  "site": {
+    "base": "https://dylanpulver.github.io",
+    "title": "Data tools and APIs",
+    "intro": "Small, pay-per-use data tools: seven REST APIs sold on RapidAPI, one MCP server that puts those seven APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.",
+    "rapidapi_seller": "https://rapidapi.com/user/dylanryanpulver",
+    "apify_seller": "https://apify.com/dylanpulver",
+    "postman": "https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview",
+    "mcp_repo": "https://github.com/dylanpulver/data-apis-mcp",
+    "mcp_registry": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dylanpulver/data-apis-mcp"
+  },
+  "groups": [
+    {
+      "key": "api",
+      "title": "REST APIs on RapidAPI"
+    },
+    {
+      "key": "mcp",
+      "title": "MCP server"
+    },
+    {
+      "key": "actor",
+      "title": "Tools on the Apify Store"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "website-screenshot-api",
+      "kind": "api",
+      "name": "Website Screenshot API (scrolls first)",
+      "tagline": "Full-page PNG or JPEG screenshots of any public URL, captured after scrolling.",
+      "summary": "Send a public URL and get a link to one full-page PNG or JPEG. Capturing a page as soon as it opens can leave images blank. This API scrolls first, waits for images and fonts, and expands scrolling boxes before capture.",
+      "details": [
+        "Most screenshot APIs capture the page the moment it loads, so pictures that load on scroll come out blank and pages that scroll inside a box come out one screen tall. This one scrolls the whole page first, waits for pictures and fonts, opens out a scrolling box when the page uses one, hides common cookie banners, then captures it top to bottom.",
+        "Send a public `url`; everything else is optional. The answer's one result has `imageUrl` (a link to the picture, valid about 7 days), the final address after redirects, the HTTP status, the page title, the picture's width and height, the page's full height and whether it was cut at `maxHeight`. A typical page takes 5 to 25 seconds.",
+        "Private and local addresses are refused. Pages behind a login are not supported."
+      ],
+      "example": "screenshot",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/full-page-screenshot-scrolls-first",
+      "host": "full-page-screenshot-scrolls-first.p.rapidapi.com",
+      "path": "/screenshot",
+      "mcp_tool": "screenshot_page",
+      "price": "0.015",
+      "data": "Captured live from the page you named. The picture link works for about 7 days.",
+      "keywords": [
+        "website screenshot API",
+        "full page screenshot",
+        "URL to image",
+        "PNG",
+        "JPEG",
+        "lazy-loaded images"
+      ]
+    },
+    {
+      "slug": "eu-tenders-api",
+      "kind": "api",
+      "name": "EU Tenders API (TED)",
+      "tagline": "Search EU public procurement notices from TED by keyword, buyer country, CPV code and date.",
+      "summary": "Search TED by buyer country and CPV prefix to cover related tenders without listing every code. Get the notice title, buyer, CPV codes and official TED link, plus the estimated value and submission deadline when published.",
+      "details": [
+        "Search public procurement notices published on TED (Tenders Electronic Daily): contract notices, awards and prior information notices from buyers across Europe.",
+        "Filter by keywords, buyer country, CPV code or prefix, notice type and publication dates. Each filter must match; within a list, any entry can match. With no filters, it searches the last seven days.",
+        "Results include the publication number and date, notice type, procedure type, title, buyer name and country, CPV codes, the official TED link, and the estimated value and submission deadline when the notice gives them. Use the TED link to check whether bidding is open and how to apply.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "eu-tenders",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/eu-tender-search-ted",
+      "host": "eu-tender-search-ted.p.rapidapi.com",
+      "path": "/eu-tenders",
+      "mcp_tool": "search_eu_tenders",
+      "price": "0.10",
+      "data": "TED, Supplement to the Official Journal of the European Union, © European Union (https://ted.europa.eu/en/legal-notice). Fields selected, dates standardised and text filtered.",
+      "keywords": [
+        "EU tenders API",
+        "TED",
+        "public procurement",
+        "CPV codes",
+        "contract notices",
+        "contract awards"
+      ]
+    },
+    {
+      "slug": "contractor-license-api",
+      "kind": "api",
+      "name": "Contractor License Lookup API (Oregon, Washington, Texas)",
+      "tagline": "Search contractor license records from three state agencies, refreshed daily.",
+      "summary": "Search three states' license records in one place with daily updates. Get license type, business name, expiration date and a source link. Oregon also includes bond and insurance details. Texas records lack status, so set \"status\" to \"all\" to include them.",
+      "details": [
+        "Search public contractor license records from three state agencies, refreshed daily: Oregon Construction Contractors Board, Washington Labor & Industries and Texas TDLR.",
+        "Look up a license number, or search by business name, license type, city, county, ZIP code, status and expiration window. Results include license type and class, status, issue and expiration dates, business name, city, county and ZIP, the source name and link (Washington rows link to the official license lookup), and for Oregon, bond and insurance companies and expiration dates.",
+        "What it does not include: street addresses, phone numbers, email addresses or separate owner names. A public business name can be a person's name.",
+        "Texas records carry an expiration date but no status, so they show `unknown` and the default `active` filter leaves them out: use `\"status\": \"all\"` (every status) or `\"unknown\"` (only records without one) for Texas. A future expiration date alone does not confirm a license is active. Washington excludes individual registrations.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "contractor-licenses",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx",
+      "host": "us-contractor-license-lookup-or-wa-tx.p.rapidapi.com",
+      "path": "/contractor-licenses",
+      "mcp_tool": "search_contractor_licenses",
+      "price": "0.02",
+      "data": "Oregon CCB Active Licenses (public domain); Washington L&I Contractor License Data (ODC Public Domain Dedication); Texas TDLR All Licenses (reused under https://www.tdlr.texas.gov/disclaimer.htm). Each record names its source.",
+      "keywords": [
+        "contractor license lookup API",
+        "Oregon CCB",
+        "Washington L&I",
+        "Texas TDLR",
+        "license verification"
+      ]
+    },
+    {
+      "slug": "domain-rank-api",
+      "kind": "api",
+      "name": "Domain Rank API (Majestic Million)",
+      "tagline": "Bulk Majestic Million lookups: global and TLD rank for up to 10 domains a call.",
+      "summary": "Check up to 10 domains or URLs per call against the daily Majestic Million. Each match includes current and previous global and TLD ranks, so you can see changes without saving earlier lists. You also get referring subnet and IP counts.",
+      "details": [
+        "The Majestic Million is a daily list of the million domains with the most referring subnets. Rank 1 is highest. This measures link popularity, not website traffic, Ahrefs DR or Moz DA.",
+        "Send domains or http(s) URLs. Each is reduced to its registrable domain (`www.bbc.co.uk` becomes `bbc.co.uk`) and checked once. Each row has `found` and the dataset date. Found domains also have the global and TLD rank, the previous ranks, and referring subnets and IPs. Domains not in the list come back with `found: false` and those fields empty.",
+        "Your domains are not visited and not sent to Majestic.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "domain-rank",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million",
+      "host": "domain-rank-checker-majestic-million.p.rapidapi.com",
+      "path": "/domain-rank",
+      "mcp_tool": "domain_rank",
+      "price": "0.02",
+      "data": "Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million) under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Keep this credit when you share results.",
+      "keywords": [
+        "domain rank API",
+        "Majestic Million",
+        "link popularity",
+        "TLD rank",
+        "referring subnets",
+        "bulk domain check"
+      ]
+    },
+    {
+      "slug": "sweden-jobs-api",
+      "kind": "api",
+      "name": "Sweden Jobs API (Platsbanken)",
+      "tagline": "Live Swedish job ads from Platsbanken, the Swedish Public Employment Service's job board.",
+      "summary": "Get live Platsbanken ads with the employer, occupation, location, application deadline and official ad link. Filter by remote work or municipality. Search for Malmo to find Malmö jobs without having to enter the ö.",
+      "details": [
+        "Each row has the ad headline, employer, occupation and occupation group, municipality and region, employment type, working hours, salary type, publication date, application deadline and the official Platsbanken link to read the ad or apply.",
+        "Names ignore case and accept a for å or ä and o for ö (Malmo, Goteborg). Ads whose headlines fail a privacy check are skipped, so results can be fewer than on Platsbanken.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "sweden-jobs",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/sweden-job-ads-platsbanken",
+      "host": "sweden-job-ads-platsbanken.p.rapidapi.com",
+      "path": "/sweden-jobs",
+      "mcp_tool": "search_sweden_jobs",
+      "price": "0.02",
+      "data": "Arbetsförmedlingen, Platsbanken via JobSearch, CC0 1.0.",
+      "keywords": [
+        "Sweden jobs API",
+        "Platsbanken",
+        "Arbetsförmedlingen",
+        "Swedish job ads",
+        "remote jobs Sweden"
+      ]
+    },
+    {
+      "slug": "wikipedia-pageviews-api",
+      "kind": "api",
+      "name": "Wikipedia Pageviews API (trends and spikes)",
+      "tagline": "Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.",
+      "summary": "Get daily Wikipedia views classified as human for up to 10 articles per call. Each match includes the peak day, a spike flag and 7-day and 30-day changes against the preceding periods, saving you the work of comparing daily counts.",
+      "details": [
+        "Each found article's row has the daily counts, total and daily average, the change over the latest 7 and 30 days against the period before, the peak day and a spike flag. Counts are views Wikimedia classifies as human.",
+        "Use exact article titles (`C Sharp (programming language)` for C#) or Wikipedia URLs. Send up to 10 entries, duplicates included; titles, their URLs and redirects to the same article are looked up once. Missing articles come back marked `missing`, with no counts.",
+        "Pageviews do not measure search volume, unique readers or purchase intent.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "wiki-interest",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends",
+      "host": "wikipedia-pageview-trends.p.rapidapi.com",
+      "path": "/wiki-interest",
+      "mcp_tool": "wikipedia_pageviews",
+      "price": "0.10",
+      "data": "Pageview counts from the Wikimedia Analytics API, CC0 1.0.",
+      "keywords": [
+        "Wikipedia pageviews API",
+        "topic interest",
+        "trend spikes",
+        "Wikimedia"
+      ]
+    },
+    {
+      "slug": "trade-balance-api",
+      "kind": "api",
+      "name": "Trade Balance by Country API (World Bank)",
+      "tagline": "External balance on goods and services (current USD) by country, newest years first.",
+      "summary": "Get the external balance on goods and services (current USD) for a country, newest years first. Each row has country, year, value and change from the previous calendar year in the same units.",
+      "details": [
+        "Newest years first. Each row has country, year, value and change from the previous calendar year in the same units. Missing prior years give null change.",
+        "Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results."
+      ],
+      "example": "trade-balance",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/trade-balance-by-country-world-bank",
+      "host": "trade-balance-by-country-world-bank.p.rapidapi.com",
+      "path": "/trade-balance",
+      "mcp_tool": "trade_balance",
+      "price": "0.00115",
+      "data": "Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated.",
+      "keywords": [
+        "trade balance API",
+        "World Bank",
+        "World Development Indicators",
+        "net exports by country"
+      ],
+      "postman": false
+    },
+    {
+      "slug": "data-apis-mcp",
+      "kind": "mcp",
+      "name": "data-apis-mcp (MCP server)",
+      "tagline": "An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.",
+      "summary": "An MCP server that gives AI assistants seven public-data tools. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every API has a free Basic plan of 20 calls a month.",
+      "details": [
+        "No dependencies: one file, Node 18 or newer. MIT licensed. Listed in the official MCP Registry as io.github.dylanpulver/data-apis-mcp.",
+        "Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`.",
+        "Without `RAPIDAPI_KEY` set, each tool returns a short message with the page to subscribe on.",
+        "The key goes only to `https://<api>.p.rapidapi.com` in the `X-RapidAPI-Key` header. Redirects are refused, so it is never sent to another host. The server writes nothing to disk and never logs your key, your arguments or the results."
+      ],
+      "install": [
+        {
+          "label": "Claude Desktop, Cursor, or any client that takes a JSON config",
+          "code": "{\n  \"mcpServers\": {\n    \"data-apis\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"github:dylanpulver/data-apis-mcp\"],\n      \"env\": { \"RAPIDAPI_KEY\": \"your-rapidapi-key\" }\n    }\n  }\n}"
+        },
+        {
+          "label": "Claude Code",
+          "code": "claude mcp add data-apis -e RAPIDAPI_KEY=your-rapidapi-key -- npx -y github:dylanpulver/data-apis-mcp"
+        }
+      ],
+      "price_text": "The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every API has a free Basic plan of 20 calls a month (hard limit), and a pay-per-use plan priced per call on its page.",
+      "keywords": [
+        "MCP server",
+        "Model Context Protocol",
+        "Claude",
+        "Cursor",
+        "public data tools",
+        "RapidAPI"
+      ]
+    },
+    {
+      "slug": "pdf-to-markdown",
+      "kind": "actor",
+      "name": "PDF to Markdown Converter (scans, tables, page markers)",
+      "tagline": "Convert PDFs and scans to Markdown, with data tables written as Markdown and optional page markers.",
+      "summary": "Convert PDFs and scans from public links or store keys to Markdown, with data tables written as Markdown and optional page markers. Where a page has selectable text, the tool compares its numbers and signs with the Markdown, reads the page again if they differ, and warns if much still differs.",
+      "details": [
+        "It can read scans, put columns in reading order, write data tables as Markdown and transcribe formulas as LaTeX. You can also submit PNG, JPEG, WebP and GIF files; each image counts as a file with one page.",
+        "Use `urls` for public HTTP or HTTPS links, or `files` for store keys and public upload URLs. The defaults are 50 MiB per file (`maxFileMb`) and the first 200 pages (`maxPagesPerFile`); the maximum settings are 200 MiB and 1000 pages.",
+        "Each processed file gets a dataset row. Check `ok`, `error` and `warnings` first. The row includes the supplied URL or key, title if available, total pages, pages read, word and table counts, link destinations and Markdown.",
+        "What to check: poor scans and dense formulas can be misread. Charts without printed values cannot supply exact numbers. A single wrong number on a page full of numbers can pass without a warning. Check figures that matter against the PDF. Files that need a password cannot be read.",
+        "Images and text are sent to OpenAI's API to be read. OpenAI may keep what it receives for up to 30 days to check for abuse. The text is stored only in your run's results."
+      ],
+      "example": "pdf-to-markdown",
+      "apify": "https://apify.com/dylanpulver/pdf-to-markdown",
+      "actor_id": "dylanpulver~pdf-to-markdown",
+      "price_text": "US$0.005 per converted file plus US$0.006 per page read and returned, on the Apify Store. Failed files and blank pages are free. One 20-page PDF costs US$0.125 if all pages are returned. The free Apify plan allows 10 pages per run across all files.",
+      "keywords": [
+        "PDF to Markdown",
+        "OCR",
+        "scanned PDF",
+        "tables to Markdown",
+        "RAG",
+        "LLM ingestion"
+      ]
+    },
+    {
+      "slug": "website-to-markdown",
+      "kind": "actor",
+      "name": "Website to Markdown (main text, site crawl, changed pages)",
+      "tagline": "Turn public web pages into clean Markdown, paying only for pages with text.",
+      "summary": "Turn public web pages into Markdown with metadata and a text fingerprint. Looks for the main section or article and removes common menus, footers and cookie notices. Follows same-site links; with onlyChanged and earlier fingerprints, returns only new or changed pages with text.",
+      "details": [
+        "Give it websites or individual page addresses. Each result has the page URL, title, description, main text in Markdown, word count and a text fingerprint. Language and modification date come from the page when available.",
+        "It keeps headings, lists, tables, links and code. Unusual layouts can leave unwanted text or hide useful sections.",
+        "It checks robots.txt and follows links and redirects only within one website. It uses plain HTTP requests and runs no JavaScript: an empty app shell gets a free `needs-javascript` row.",
+        "Change checks: set `onlyChanged` to `true` and supply `previousFingerprints` (previous result URLs mapped to fingerprints). Only new or changed pages with text are returned and charged in this mode.",
+        "Each site gets 20 page attempts by default, adjustable from 1 to 100. A run stops after 500 page attempts or 300 seconds of crawling."
+      ],
+      "example": "website-markdown",
+      "apify": "https://apify.com/dylanpulver/website-markdown",
+      "actor_id": "dylanpulver~website-markdown",
+      "price_text": "US$0.001 per page returned with text, on the Apify Store. Failed and empty pages are free. A run that returns 20 pages with text costs US$0.020.",
+      "keywords": [
+        "website to Markdown",
+        "web page to Markdown",
+        "crawler",
+        "change detection",
+        "LLM-ready text",
+        "documentation scraper"
+      ]
+    },
+    {
+      "slug": "image-to-text",
+      "kind": "actor",
+      "name": "Image to text (OCR)",
+      "tagline": "Read printed text in PNG, JPEG, WebP, GIF and PDF files, returned as Markdown.",
+      "summary": "Read printed text in PNG, JPEG, WebP, GIF and PDF files. Get Markdown, word counts and warnings in one row per file.",
+      "details": [
+        "Give it a photo, screenshot, scan or PDF. It reads the printed words and returns Markdown in one row per file it reads. For a GIF, it reads only the first frame.",
+        "Each row includes the source, PDF title if available, total pages, pages read, word and table counts, links and Markdown. Check `ok`, `error` and `warnings` first.",
+        "The size limit is 50 MiB per file by default (`maxFileMb` up to 200). For PDFs, `maxPagesPerFile` defaults to 200 and can go up to 1000.",
+        "What can go wrong: handwriting and tiny text can be misread, and the reader may quietly fix a word misspelled in print. A chart without printed values cannot give you exact numbers. Compare important figures with the original, even when there is no warning.",
+        "Images, PDF page images and any selectable text go to OpenAI's API. OpenAI may keep them for up to 30 days to check for abuse. Apify stores the results in your run."
+      ],
+      "example": "image-to-text",
+      "apify": "https://apify.com/dylanpulver/image-to-text",
+      "actor_id": "dylanpulver~image-to-text",
+      "price_text": "US$0.006 per image or PDF page returned with text, on the Apify Store. 100 images with readable text cost US$0.60. There is no file charge. Blank pages and failed files are free. The free Apify plan allows 10 pages and 40 requests per run across all files.",
+      "keywords": [
+        "image to text",
+        "OCR API",
+        "photo to text",
+        "table from image",
+        "receipt OCR"
+      ]
+    },
+    {
+      "slug": "open-jobs",
+      "kind": "actor",
+      "name": "Open jobs from company hiring pages (Greenhouse and Lever)",
+      "tagline": "Search Greenhouse and Lever jobs by title, company, location and date, with direct links.",
+      "summary": "Search Greenhouse and Lever jobs by title, company, location and date. Get job facts and direct links. Free Apify plans get up to 25 jobs per run.",
+      "details": [
+        "Each result has a job title, employer and link. Follow the link for the description and to apply. This tool does not cover Workday or Ashby.",
+        "Coverage measured on December 20, 2026, in the index: Greenhouse 5,591 boards and 190,668 jobs; Lever 301 boards and 20,627 jobs. The counts are snapshots.",
+        "Title words and phrases match anywhere in the title, ignoring case. Use `companies` for exact names and `locations` for parts of a place name. Results start with the newest posting dates. The default is 100 results and the maximum is 5,000, subject to your plan and spending limit.",
+        "The index is designed for a daily refresh. By default each result gets a live check before delivery; closed jobs and jobs that cannot be confirmed are skipped. A job may close after a check.",
+        "The board directory comes from storesignalhq/ats-job-boards (https://github.com/storesignalhq/ats-job-boards), licensed under CC BY 4.0."
+      ],
+      "example": "open-jobs",
+      "apify": "https://apify.com/dylanpulver/open-jobs",
+      "actor_id": "dylanpulver~open-jobs",
+      "price_text": "US$0.002 per returned job, on the Apify Store. A thousand results cost US$2.00. Skipped duplicates cost nothing. With the live check on (the default), closed jobs cost nothing. Free Apify plans get up to 25 jobs per run.",
+      "keywords": [
+        "job postings API",
+        "Greenhouse jobs",
+        "Lever jobs",
+        "ATS job scraper",
+        "remote jobs"
+      ]
+    },
+    {
+      "slug": "shopify-policy-checker",
+      "kind": "actor",
+      "name": "Shopify store policy checker",
+      "tagline": "Find conflicting answers across a Shopify store's policies and help pages, with exact quotes and links.",
+      "summary": "Compare Shopify store policies and help pages with exact quotes and links. Find conflicting answers, possible email typos and blank policies.",
+      "details": [
+        "Enter the public address of each Shopify store you want to check. It reads up to 12 pages per store: the home page, refund policy, shipping policy, terms of service and contact information, plus the store's own `/pages/` addresses linked from the home page that mention FAQs, shipping, delivery, returns, refunds, exchanges, warranties or contact details. It respects robots.txt.",
+        "It looks for different answers about return and refund windows, exchanges, free shipping minimums, shipping costs, shipping times, warranties and contact details. It also flags blank policies and email domains that differ from the store domain by one missing, extra, changed or swapped letter.",
+        "OpenAI reads the public page text and reviews proposed conflicts a second time. Both quotes must appear word for word in the text read from the linked pages.",
+        "It reads the HTML and misses text loaded only by JavaScript. It does not test checkout, inspect private pages or decide which rule is correct. Findings are leads: open the two links in each finding and read the quotes in context before changing a page."
+      ],
+      "example": "store-check",
+      "apify": "https://apify.com/dylanpulver/store-check",
+      "actor_id": "dylanpulver~store-check",
+      "price_text": "US$0.50 per completed store check, on the Apify Store, even if the check finds no conflicts. Blocked, missing or unrecognized stores and failed comparisons cost nothing. Free Apify plans can check one store per run.",
+      "keywords": [
+        "Shopify policy checker",
+        "refund policy audit",
+        "shipping policy conflicts",
+        "ecommerce QA"
+      ]
+    }
+  ],
+  "illustrative_examples": {
+    "store-check": {
+      "note": "This example is the one in the Apify listing: a made-up store, to show the shape of a row with one finding.",
+      "input": {
+        "stores": [
+          "https://bristlefern.example"
+        ]
+      },
+      "output": {
+        "store": "https://bristlefern.example",
+        "checkedAt": "2026-11-03T16:20:00.000Z",
+        "pagesRead": [
+          "https://bristlefern.example/",
+          "https://bristlefern.example/policies/shipping-policy",
+          "https://bristlefern.example/pages/parcel-faq"
+        ],
+        "conflicts": [
+          {
+            "topic": "shipping cost",
+            "a": {
+              "quote": "Standard delivery anywhere in Ireland costs €4.",
+              "url": "https://bristlefern.example/policies/shipping-policy"
+            },
+            "b": {
+              "quote": "We charge €6 for standard delivery in Ireland.",
+              "url": "https://bristlefern.example/pages/parcel-faq"
+            },
+            "why": "The same delivery service costs €4 on one page and €6 on the other."
+          }
+        ],
+        "emailSlips": [],
+        "blankPolicies": [],
+        "status": "checked",
+        "note": "Only the listed pages were read. Check findings in context."
+      }
+    }
+  }
+}

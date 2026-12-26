@@ -1,0 +1,3 @@
+VERDICT: FAIL
+### Website to Markdown
+1. page quote: "Call it:\n\n```sh\ncurl -X POST 'https://api.apify.com/v2/acts/dylanpulver~website-markdown/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"startUrls\": [\"https://docs.apify.com/platform/actors\"], \"maxPagesPerSite\": 2, \"maxDepth\": 2, \"onlyChanged\": false, \"maxTotalPages\": 500, \"maxRunSeconds\": 300}'\n```", source quote: "no source", fix: cut the curl command block

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify store policy checker: Find conflicting answers across a Shopify store&#x27;s policies and help pages, with exact quotes and links.</title>
+<meta name="description" content="Compare Shopify store policies and help pages with exact quotes and links. Find conflicting answers, possible email typos and blank policies.">
+<link rel="canonical" href="https://dylanpulver.github.io/shopify-policy-checker/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/shopify-policy-checker/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Shopify store policy checker",
+ "description": "Compare Shopify store policies and help pages with exact quotes and links. Find conflicting answers, possible email typos and blank policies.",
+ "url": "https://dylanpulver.github.io/shopify-policy-checker/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "Shopify policy checker, refund policy audit, shipping policy conflicts, ecommerce QA",
+ "sameAs": [
+  "https://apify.com/dylanpulver/store-check"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Shopify store policy checker</h1>
+<p class="tag">Find conflicting answers across a Shopify store&#x27;s policies and help pages, with exact quotes and links.</p>
+<h2>What it does</h2>
+<p>Compare Shopify store policies and help pages with exact quotes and links. Find conflicting answers, possible email typos and blank policies.</p>
+<p>Enter the public address of each Shopify store you want to check. It reads up to 12 pages per store: the home page, refund policy, shipping policy, terms of service and contact information, plus the store&#x27;s own <code>/pages/</code> addresses linked from the home page that mention FAQs, shipping, delivery, returns, refunds, exchanges, warranties or contact details. It respects robots.txt.</p>
+<p>It looks for different answers about return and refund windows, exchanges, free shipping minimums, shipping costs, shipping times, warranties and contact details. It also flags blank policies and email domains that differ from the store domain by one missing, extra, changed or swapped letter.</p>
+<p>OpenAI reads the public page text and reviews proposed conflicts a second time. Both quotes must appear word for word in the text read from the linked pages.</p>
+<p>It reads the HTML and misses text loaded only by JavaScript. It does not test checkout, inspect private pages or decide which rule is correct. Findings are leads: open the two links in each finding and read the quotes in context before changing a page.</p>
+<h2>Example</h2>
+<p>This example is the one in the Apify listing: a made-up store, to show the shape of a row with one finding.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;stores&quot;: [
+    &quot;https://bristlefern.example&quot;
+  ]
+}</code></pre>
+<h3>Output</h3>
+<pre><code>{
+  &quot;store&quot;: &quot;https://bristlefern.example&quot;,
+  &quot;checkedAt&quot;: &quot;2026-11-03T16:20:00.000Z&quot;,
+  &quot;pagesRead&quot;: [
+    &quot;https://bristlefern.example/&quot;,
+    &quot;https://bristlefern.example/policies/shipping-policy&quot;,
+    &quot;https://bristlefern.example/pages/parcel-faq&quot;
+  ],
+  &quot;conflicts&quot;: [
+    {
+      &quot;topic&quot;: &quot;shipping cost&quot;,
+      &quot;a&quot;: {
+        &quot;quote&quot;: &quot;Standard delivery anywhere in Ireland costs €4.&quot;,
+        &quot;url&quot;: &quot;https://bristlefern.example/policies/shipping-policy&quot;
+      },
+      &quot;b&quot;: {
+        &quot;quote&quot;: &quot;We charge €6 for standard delivery in Ireland.&quot;,
+        &quot;url&quot;: &quot;https://bristlefern.example/pages/parcel-faq&quot;
+      },
+      &quot;why&quot;: &quot;The same delivery service costs €4 on one page and €6 on the other.&quot;
+    }
+  ],
+  &quot;emailSlips&quot;: [],
+  &quot;blankPolicies&quot;: [],
+  &quot;status&quot;: &quot;checked&quot;,
+  &quot;note&quot;: &quot;Only the listed pages were read. Check findings in context.&quot;
+}</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://api.apify.com/v2/actors/dylanpulver~store-check/run-sync-get-dataset-items&#x27; \
+  -H &#x27;Authorization: Bearer YOUR_APIFY_TOKEN&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;stores&quot;: [&quot;https://bristlefern.example&quot;]}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">US$0.50 per completed store check, on the Apify Store, even if the check finds no conflicts. Blocked, missing or unrecognized stores and failed comparisons cost nothing. Free Apify plans can check one store per run.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://apify.com/dylanpulver/store-check">Run it on the Apify Store</a><br><code>https://apify.com/dylanpulver/store-check</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

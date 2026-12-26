@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to Markdown Converter (scans, tables, page markers): Convert PDFs and scans to Markdown, with data tables written as Markdown and optional page markers.</title>
+<meta name="description" content="Convert PDFs and scans from public links or store keys to Markdown, with data tables written as Markdown and optional page markers. Where a page has selectable text, the tool compares its numbers and signs with the Markdown, reads the page again if they differ, and warns if much still differs.">
+<link rel="canonical" href="https://dylanpulver.github.io/pdf-to-markdown/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/pdf-to-markdown/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "PDF to Markdown Converter (scans, tables, page markers)",
+ "description": "Convert PDFs and scans from public links or store keys to Markdown, with data tables written as Markdown and optional page markers. Where a page has selectable text, the tool compares its numbers and signs with the Markdown, reads the page again if they differ, and warns if much still differs.",
+ "url": "https://dylanpulver.github.io/pdf-to-markdown/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "PDF to Markdown, OCR, scanned PDF, tables to Markdown, RAG, LLM ingestion",
+ "sameAs": [
+  "https://apify.com/dylanpulver/pdf-to-markdown"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>PDF to Markdown Converter (scans, tables, page markers)</h1>
+<p class="tag">Convert PDFs and scans to Markdown, with data tables written as Markdown and optional page markers.</p>
+<h2>What it does</h2>
+<p>Convert PDFs and scans from public links or store keys to Markdown, with data tables written as Markdown and optional page markers. Where a page has selectable text, the tool compares its numbers and signs with the Markdown, reads the page again if they differ, and warns if much still differs.</p>
+<p>It can read scans, put columns in reading order, write data tables as Markdown and transcribe formulas as LaTeX. You can also submit PNG, JPEG, WebP and GIF files; each image counts as a file with one page.</p>
+<p>Use <code>urls</code> for public HTTP or HTTPS links, or <code>files</code> for store keys and public upload URLs. The defaults are 50 MiB per file (<code>maxFileMb</code>) and the first 200 pages (<code>maxPagesPerFile</code>); the maximum settings are 200 MiB and 1000 pages.</p>
+<p>Each processed file gets a dataset row. Check <code>ok</code>, <code>error</code> and <code>warnings</code> first. The row includes the supplied URL or key, title if available, total pages, pages read, word and table counts, link destinations and Markdown.</p>
+<p>What to check: poor scans and dense formulas can be misread. Charts without printed values cannot supply exact numbers. A single wrong number on a page full of numbers can pass without a warning. Check figures that matter against the PDF. Files that need a password cannot be read.</p>
+<p>Images and text are sent to OpenAI&#x27;s API to be read. OpenAI may keep what it receives for up to 30 days to check for abuse. The text is stored only in your run&#x27;s results.</p>
+<h2>Example</h2>
+<p>A real run on Apify on 2026-12-21. Long text fields are trimmed and marked.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://www.federalreserve.gov/releases/h41/20251211/h41.pdf&quot;
+  ],
+  &quot;maxPagesPerFile&quot;: 3,
+  &quot;pageMarkers&quot;: true,
+  &quot;maxFileMb&quot;: 50
+}</code></pre>
+<h3>Output</h3>
+<pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.federalreserve.gov/releases/h41/20251211/h41.pdf&quot;,
+    &quot;ok&quot;: true,
+    &quot;title&quot;: null,
+    &quot;pages&quot;: 11,
+    &quot;pagesRead&quot;: 3,
+    &quot;words&quot;: 1304,
+    &quot;tables&quot;: 3,
+    &quot;links&quot;: [],
+    &quot;markdown&quot;: &quot;&lt;!-- Page 1 --&gt;\n\n# FEDERAL RESERVE statistical release\n\nH.4.1\n\n## Factors Affecting Reserve Balances of Depository Institutions and Condition Statement of Federal Reserve Banks\n\nDecember 11, 2025\n\n### 1. Factors Affecting Reserve Balances of Depository Institutions\n\nMillions of dollars\n\n| Reserve Bank credit, related items, and reserve balances of depository institutions at Federal Reserve Banks | Averages of daily figures — Week ended Dec 10, 2025 | Averages of daily figures — Change from week ended Dec 3, 2025 | Averages of daily figures — Change from week ended Dec 11, 2024 | Wednesday Dec …(trimmed)&quot;,
+    &quot;warnings&quot;: [
+      &quot;Page 1: some numbers may be missing or wrong.&quot;,
+      &quot;Page 2: some numbers may be missing or wrong.&quot;,
+      &quot;Stopped at maxPagesPerFile.&quot;
+    ],
+    &quot;error&quot;: null
+  }
+]</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://api.apify.com/v2/actors/dylanpulver~pdf-to-markdown/run-sync-get-dataset-items&#x27; \
+  -H &#x27;Authorization: Bearer YOUR_APIFY_TOKEN&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://www.federalreserve.gov/releases/h41/20251211/h41.pdf&quot;], &quot;maxPagesPerFile&quot;: 3, &quot;pageMarkers&quot;: true, &quot;maxFileMb&quot;: 50}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">US$0.005 per converted file plus US$0.006 per page read and returned, on the Apify Store. Failed files and blank pages are free. One 20-page PDF costs US$0.125 if all pages are returned. The free Apify plan allows 10 pages per run across all files.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://apify.com/dylanpulver/pdf-to-markdown">Run it on the Apify Store</a><br><code>https://apify.com/dylanpulver/pdf-to-markdown</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

@@ -1,0 +1,1240 @@
+# Data tools and APIs
+
+> Small, pay-per-use data tools: seven REST APIs sold on RapidAPI, one MCP server that puts those seven APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.
+
+## REST APIs on RapidAPI
+
+- [Website Screenshot API (scrolls first)](https://dylanpulver.github.io/website-screenshot-api/index.md): Full-page PNG or JPEG screenshots of any public URL, captured after scrolling.
+- [EU Tenders API (TED)](https://dylanpulver.github.io/eu-tenders-api/index.md): Search EU public procurement notices from TED by keyword, buyer country, CPV code and date.
+- [Contractor License Lookup API (Oregon, Washington, Texas)](https://dylanpulver.github.io/contractor-license-api/index.md): Search contractor license records from three state agencies, refreshed daily.
+- [Domain Rank API (Majestic Million)](https://dylanpulver.github.io/domain-rank-api/index.md): Bulk Majestic Million lookups: global and TLD rank for up to 10 domains a call.
+- [Sweden Jobs API (Platsbanken)](https://dylanpulver.github.io/sweden-jobs-api/index.md): Live Swedish job ads from Platsbanken, the Swedish Public Employment Service's job board.
+- [Wikipedia Pageviews API (trends and spikes)](https://dylanpulver.github.io/wikipedia-pageviews-api/index.md): Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.
+- [Trade Balance by Country API (World Bank)](https://dylanpulver.github.io/trade-balance-api/index.md): External balance on goods and services (current USD) by country, newest years first.
+
+## MCP server
+
+- [data-apis-mcp (MCP server)](https://dylanpulver.github.io/data-apis-mcp/index.md): An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.
+
+## Tools on the Apify Store
+
+- [PDF to Markdown Converter (scans, tables, page markers)](https://dylanpulver.github.io/pdf-to-markdown/index.md): Convert PDFs and scans to Markdown, with data tables written as Markdown and optional page markers.
+- [Website to Markdown (main text, site crawl, changed pages)](https://dylanpulver.github.io/website-to-markdown/index.md): Turn public web pages into clean Markdown, paying only for pages with text.
+- [Image to text (OCR)](https://dylanpulver.github.io/image-to-text/index.md): Read printed text in PNG, JPEG, WebP, GIF and PDF files, returned as Markdown.
+- [Open jobs from company hiring pages (Greenhouse and Lever)](https://dylanpulver.github.io/open-jobs/index.md): Search Greenhouse and Lever jobs by title, company, location and date, with direct links.
+- [Shopify store policy checker](https://dylanpulver.github.io/shopify-policy-checker/index.md): Find conflicting answers across a Shopify store's policies and help pages, with exact quotes and links.
+
+
+
+# Website Screenshot API (scrolls first)
+
+> Full-page PNG or JPEG screenshots of any public URL, captured after scrolling.
+
+Page: https://dylanpulver.github.io/website-screenshot-api/
+
+## What it does
+
+Send a public URL and get a link to one full-page PNG or JPEG. Capturing a page as soon as it opens can leave images blank. This API scrolls first, waits for images and fonts, and expands scrolling boxes before capture.
+
+Most screenshot APIs capture the page the moment it loads, so pictures that load on scroll come out blank and pages that scroll inside a box come out one screen tall. This one scrolls the whole page first, waits for pictures and fonts, opens out a scrolling box when the page uses one, hides common cookie banners, then captures it top to bottom.
+
+Send a public `url`; everything else is optional. The answer's one result has `imageUrl` (a link to the picture, valid about 7 days), the final address after redirects, the HTTP status, the page title, the picture's width and height, the page's full height and whether it was cut at `maxHeight`. A typical page takes 5 to 25 seconds.
+
+Private and local addresses are refused. Pages behind a login are not supported.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26. Long text fields are trimmed and marked.
+
+Input:
+
+```json
+{
+  "url": "https://example.com",
+  "format": "jpeg",
+  "width": 1280
+}
+```
+
+Output:
+
+```json
+{
+  "count": 1,
+  "results": [
+    {
+      "url": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "statusCode": 200,
+      "title": "Example Domain",
+      "width": 1280,
+      "height": 800,
+      "pageHeight": 800,
+      "cutAtMaxHeight": false,
+      "scrollStoppedBy": "bottom",
+      "scrollSteps": 0,
+      "innerScrollBox": false,
+      "picturesNotLoaded": 0,
+      "format": "jpeg",
+      "bytes": 57232,
+      "tookMs": 2106,
+      "phasesMs": {
+        "open": 139,
+        "settle": 499,
+        "hide": 9,
+        "scroll": 910,
+        "measure": 2,
+        "pictures": 1,
+        "delay": 501,
+        "capture": 44
+      },
+      "imageUrl": "https://api.apify.com/v2/key-value-stores/…/records/screenshot.jpg?signature=… (link removed: it expires after about 7 days)",
+      "linkValidFor": "about 7 days"
+    }
+  ],
+  "source": "Captured live from the page you named. The picture link works for about 7 days."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://full-page-screenshot-scrolls-first.p.rapidapi.com/screenshot' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: full-page-screenshot-scrolls-first.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://example.com", "format": "jpeg", "width": 1280}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.015 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/full-page-screenshot-scrolls-first and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Captured live from the page you named. The picture link works for about 7 days.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/full-page-screenshot-scrolls-first)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `screenshot_page`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# EU Tenders API (TED)
+
+> Search EU public procurement notices from TED by keyword, buyer country, CPV code and date.
+
+Page: https://dylanpulver.github.io/eu-tenders-api/
+
+## What it does
+
+Search TED by buyer country and CPV prefix to cover related tenders without listing every code. Get the notice title, buyer, CPV codes and official TED link, plus the estimated value and submission deadline when published.
+
+Search public procurement notices published on TED (Tenders Electronic Daily): contract notices, awards and prior information notices from buyers across Europe.
+
+Filter by keywords, buyer country, CPV code or prefix, notice type and publication dates. Each filter must match; within a list, any entry can match. With no filters, it searches the last seven days.
+
+Results include the publication number and date, notice type, procedure type, title, buyer name and country, CPV codes, the official TED link, and the estimated value and submission deadline when the notice gives them. Use the TED link to check whether bidding is open and how to apply.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "keywords": [
+    "software"
+  ],
+  "buyerCountries": [
+    "DE",
+    "FR"
+  ],
+  "noticeTypes": [
+    "contract notice"
+  ],
+  "maxResults": 2
+}
+```
+
+Output:
+
+```json
+{
+  "count": 2,
+  "results": [
+    {
+      "publicationNumber": "884968-2026",
+      "publicationDate": "2026-12-21",
+      "noticeType": "cn-standard",
+      "title": "Germany – Architectural and related services – Erweiterung und Teilsanierung der Soonwaldhalle in Ellern",
+      "buyerName": "Verbandsgemeinde Simmern-Rheinböllen",
+      "buyerCountry": "DEU",
+      "cpvCodes": [
+        "71200000",
+        "71221000"
+      ],
+      "procedureType": "neg-w-call",
+      "tedUrl": "https://ted.europa.eu/en/notice/-/detail/884968-2026"
+    },
+    {
+      "publicationNumber": "884988-2026",
+      "publicationDate": "2026-12-21",
+      "noticeType": "cn-standard",
+      "title": "Germany – Architectural, construction, engineering and inspection services – Neubau Rathaus Bad Münder - Fachplanung TGA HLS (AG 1-3)",
+      "buyerName": "Stadt Bad Münder am Deister",
+      "buyerCountry": "DEU",
+      "cpvCodes": [
+        "71000000",
+        "71300000"
+      ],
+      "estimatedValue": 173718.85,
+      "currency": "EUR",
+      "procedureType": "neg-w-call",
+      "tedUrl": "https://ted.europa.eu/en/notice/-/detail/884988-2026"
+    }
+  ],
+  "source": "TED, Supplement to the Official Journal of the European Union, © European Union (https://ted.europa.eu/en/legal-notice). Fields selected, dates standardised and text filtered."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://eu-tender-search-ted.p.rapidapi.com/eu-tenders' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: eu-tender-search-ted.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"keywords": ["software"], "buyerCountries": ["DE", "FR"], "noticeTypes": ["contract notice"], "maxResults": 2}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.10 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/eu-tender-search-ted and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+TED, Supplement to the Official Journal of the European Union, © European Union (https://ted.europa.eu/en/legal-notice). Fields selected, dates standardised and text filtered.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/eu-tender-search-ted)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `search_eu_tenders`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Contractor License Lookup API (Oregon, Washington, Texas)
+
+> Search contractor license records from three state agencies, refreshed daily.
+
+Page: https://dylanpulver.github.io/contractor-license-api/
+
+## What it does
+
+Search three states' license records in one place with daily updates. Get license type, business name, expiration date and a source link. Oregon also includes bond and insurance details. Texas records lack status, so set "status" to "all" to include them.
+
+Search public contractor license records from three state agencies, refreshed daily: Oregon Construction Contractors Board, Washington Labor & Industries and Texas TDLR.
+
+Look up a license number, or search by business name, license type, city, county, ZIP code, status and expiration window. Results include license type and class, status, issue and expiration dates, business name, city, county and ZIP, the source name and link (Washington rows link to the official license lookup), and for Oregon, bond and insurance companies and expiration dates.
+
+What it does not include: street addresses, phone numbers, email addresses or separate owner names. A public business name can be a person's name.
+
+Texas records carry an expiration date but no status, so they show `unknown` and the default `active` filter leaves them out: use `"status": "all"` (every status) or `"unknown"` (only records without one) for Texas. A future expiration date alone does not confirm a license is active. Washington excludes individual registrations.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "states": [
+    "OR"
+  ],
+  "licenseTypes": [
+    "RGC"
+  ],
+  "city": "Portland",
+  "maxResults": 2
+}
+```
+
+Output:
+
+```json
+{
+  "count": 2,
+  "results": [
+    {
+      "state": "OR",
+      "licenseNumber": "100310",
+      "licenseType": "RGC",
+      "licenseClass": "Residential General Contractor",
+      "status": "active",
+      "issueDate": "1994-06-22",
+      "expirationDate": "2028-07-30",
+      "businessName": "HABITAT FOR HUMANITY PORTLAND METRO EAST",
+      "city": "PORTLAND",
+      "county": "Multnomah",
+      "zip": "97211",
+      "bondCompany": "TRAVELERS CASUALTY & SURETY CO OF AMERICA",
+      "bondExpirationDate": "2028-07-30",
+      "insuranceCompany": "ACE AMERICAN INSURANCE CO",
+      "insuranceExpirationDate": "2027-04-01",
+      "sourceName": "Oregon CCB Active Licenses",
+      "sourceUrl": "https://data.oregon.gov/business/CCB-Active-Licenses/g77e-6bhs",
+      "retrievedAt": "2026-12-26T08:00:31.144Z"
+    },
+    {
+      "state": "OR",
+      "licenseNumber": "100379",
+      "licenseType": "RGC",
+      "licenseClass": "Residential General Contractor",
+      "status": "active",
+      "issueDate": "1994-06-23",
+      "expirationDate": "2027-08-22",
+      "businessName": "R & B HOMES INC",
+      "city": "PORTLAND",
+      "county": "Multnomah",
+      "zip": "97219",
+      "bondCompany": "WESTERN SURETY COMPANY",
+      "bondExpirationDate": "2027-08-22",
+      "insuranceCompany": "US SPECIALTY INSURANCE COMPANY",
+      "insuranceExpirationDate": "2027-06-19",
+      "sourceName": "Oregon CCB Active Licenses",
+      "sourceUrl": "https://data.oregon.gov/business/CCB-Active-Licenses/g77e-6bhs",
+      "retrievedAt": "2026-12-26T08:00:31.144Z"
+    }
+  ],
+  "source": "Oregon CCB Active Licenses (public domain); Washington L&I Contractor License Data (ODC Public Domain Dedication); Texas TDLR All Licenses (reused under https://www.tdlr.texas.gov/disclaimer.htm). Each record names its source."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://us-contractor-license-lookup-or-wa-tx.p.rapidapi.com/contractor-licenses' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: us-contractor-license-lookup-or-wa-tx.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"states": ["OR"], "licenseTypes": ["RGC"], "city": "Portland", "maxResults": 2}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.02 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Oregon CCB Active Licenses (public domain); Washington L&I Contractor License Data (ODC Public Domain Dedication); Texas TDLR All Licenses (reused under https://www.tdlr.texas.gov/disclaimer.htm). Each record names its source.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `search_contractor_licenses`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Domain Rank API (Majestic Million)
+
+> Bulk Majestic Million lookups: global and TLD rank for up to 10 domains a call.
+
+Page: https://dylanpulver.github.io/domain-rank-api/
+
+## What it does
+
+Check up to 10 domains or URLs per call against the daily Majestic Million. Each match includes current and previous global and TLD ranks, so you can see changes without saving earlier lists. You also get referring subnet and IP counts.
+
+The Majestic Million is a daily list of the million domains with the most referring subnets. Rank 1 is highest. This measures link popularity, not website traffic, Ahrefs DR or Moz DA.
+
+Send domains or http(s) URLs. Each is reduced to its registrable domain (`www.bbc.co.uk` becomes `bbc.co.uk`) and checked once. Each row has `found` and the dataset date. Found domains also have the global and TLD rank, the previous ranks, and referring subnets and IPs. Domains not in the list come back with `found: false` and those fields empty.
+
+Your domains are not visited and not sent to Majestic.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "domains": [
+    "github.com",
+    "https://www.wikipedia.org/",
+    "unranked-example.invalid"
+  ]
+}
+```
+
+Output:
+
+```json
+{
+  "count": 3,
+  "results": [
+    {
+      "domain": "github.com",
+      "found": true,
+      "globalRank": 10,
+      "tldRank": 10,
+      "tld": "com",
+      "refSubNets": 246480,
+      "refIPs": 606550,
+      "prevGlobalRank": 10,
+      "prevTldRank": 10,
+      "datasetDate": "2026-12-26",
+      "attribution": "Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
+    },
+    {
+      "domain": "wikipedia.org",
+      "found": true,
+      "globalRank": 11,
+      "tldRank": 1,
+      "tld": "org",
+      "refSubNets": 219870,
+      "refIPs": 648969,
+      "prevGlobalRank": 11,
+      "prevTldRank": 1,
+      "datasetDate": "2026-12-26",
+      "attribution": "Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
+    },
+    {
+      "domain": "unranked-example.invalid",
+      "found": false,
+      "globalRank": null,
+      "tldRank": null,
+      "tld": null,
+      "refSubNets": null,
+      "refIPs": null,
+      "prevGlobalRank": null,
+      "prevTldRank": null,
+      "datasetDate": "2026-12-26",
+      "attribution": "Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
+    }
+  ],
+  "source": "Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million) under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Keep this credit when you share results."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://domain-rank-checker-majestic-million.p.rapidapi.com/domain-rank' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: domain-rank-checker-majestic-million.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"domains": ["github.com", "https://www.wikipedia.org/", "unranked-example.invalid"]}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.02 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million) under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Keep this credit when you share results.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `domain_rank`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Sweden Jobs API (Platsbanken)
+
+> Live Swedish job ads from Platsbanken, the Swedish Public Employment Service's job board.
+
+Page: https://dylanpulver.github.io/sweden-jobs-api/
+
+## What it does
+
+Get live Platsbanken ads with the employer, occupation, location, application deadline and official ad link. Filter by remote work or municipality. Search for Malmo to find Malmö jobs without having to enter the ö.
+
+Each row has the ad headline, employer, occupation and occupation group, municipality and region, employment type, working hours, salary type, publication date, application deadline and the official Platsbanken link to read the ad or apply.
+
+Names ignore case and accept a for å or ä and o for ö (Malmo, Goteborg). Ads whose headlines fail a privacy check are skipped, so results can be fewer than on Platsbanken.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "keywords": "developer",
+  "maxResults": 2
+}
+```
+
+Output:
+
+```json
+{
+  "count": 2,
+  "results": [
+    {
+      "id": "31900091",
+      "employerName": "NDP IT AB",
+      "occupation": "Mjukvaruutvecklare",
+      "occupationGroup": "Mjukvaru- och systemutvecklare m.fl.",
+      "municipality": "Stockholm",
+      "region": "Stockholms län",
+      "employmentType": "Vanlig anställning",
+      "workingHours": "Heltid",
+      "remote": false,
+      "publishedAt": "2026-12-24T19:28:01",
+      "applicationDeadline": "2027-01-23T23:59:59",
+      "link": "https://arbetsformedlingen.se/platsbanken/annonser/31900091",
+      "salaryType": "Fast månads- vecko- eller timlön",
+      "headline": "Fullstack mjukvaruutvecklare"
+    },
+    {
+      "id": "31898967",
+      "employerName": "Iver Accelerate AB",
+      "occupation": "Systemutvecklare/Programmerare",
+      "occupationGroup": "Mjukvaru- och systemutvecklare m.fl.",
+      "municipality": "Västerås",
+      "region": "Västmanlands län",
+      "employmentType": "Vanlig anställning",
+      "workingHours": "Heltid",
+      "publishedAt": "2026-12-23T15:42:02",
+      "applicationDeadline": "2027-06-21T23:59:59",
+      "link": "https://arbetsformedlingen.se/platsbanken/annonser/31898967",
+      "salaryType": "Fast månads- vecko- eller timlön",
+      "headline": "Senior AI Engineer"
+    }
+  ],
+  "source": "Arbetsförmedlingen, Platsbanken via JobSearch, CC0 1.0."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://sweden-job-ads-platsbanken.p.rapidapi.com/sweden-jobs' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: sweden-job-ads-platsbanken.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"keywords": "developer", "maxResults": 2}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.02 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/sweden-job-ads-platsbanken and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Arbetsförmedlingen, Platsbanken via JobSearch, CC0 1.0.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/sweden-job-ads-platsbanken)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `search_sweden_jobs`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Wikipedia Pageviews API (trends and spikes)
+
+> Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.
+
+Page: https://dylanpulver.github.io/wikipedia-pageviews-api/
+
+## What it does
+
+Get daily Wikipedia views classified as human for up to 10 articles per call. Each match includes the peak day, a spike flag and 7-day and 30-day changes against the preceding periods, saving you the work of comparing daily counts.
+
+Each found article's row has the daily counts, total and daily average, the change over the latest 7 and 30 days against the period before, the peak day and a spike flag. Counts are views Wikimedia classifies as human.
+
+Use exact article titles (`C Sharp (programming language)` for C#) or Wikipedia URLs. Send up to 10 entries, duplicates included; titles, their URLs and redirects to the same article are looked up once. Missing articles come back marked `missing`, with no counts.
+
+Pageviews do not measure search volume, unique readers or purchase intent.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "topics": [
+    "OpenAI"
+  ],
+  "days": 7
+}
+```
+
+Output:
+
+```json
+{
+  "count": 1,
+  "results": [
+    {
+      "title": "OpenAI",
+      "project": "en.wikipedia",
+      "url": "https://en.wikipedia.org/wiki/OpenAI",
+      "pageId": 48795986,
+      "missing": false,
+      "totalViews": 50801,
+      "dailyAverage": 7257.29,
+      "change7dPct": -6.96,
+      "change30dPct": -17.32,
+      "peakDay": "2026-12-21",
+      "peakViews": 8746,
+      "spike": false,
+      "daily": [
+        {
+          "date": "2026-12-19",
+          "views": 6556
+        },
+        {
+          "date": "2026-12-20",
+          "views": 6322
+        },
+        {
+          "date": "2026-12-21",
+          "views": 8746
+        },
+        {
+          "date": "2026-12-22",
+          "views": 8164
+        },
+        {
+          "date": "2026-12-23",
+          "views": 7471
+        },
+        {
+          "date": "2026-12-24",
+          "views": 7132
+        },
+        {
+          "date": "2026-12-25",
+          "views": 6410
+        }
+      ]
+    }
+  ],
+  "source": "Pageview counts from the Wikimedia Analytics API, CC0 1.0."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://wikipedia-pageview-trends.p.rapidapi.com/wiki-interest' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: wikipedia-pageview-trends.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"topics": ["OpenAI"], "days": 7}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.10 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Pageview counts from the Wikimedia Analytics API, CC0 1.0.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `wikipedia_pageviews`)](https://dylanpulver.github.io/data-apis-mcp/)
+- [Postman collection (public workspace)](https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Trade Balance by Country API (World Bank)
+
+> External balance on goods and services (current USD) by country, newest years first.
+
+Page: https://dylanpulver.github.io/trade-balance-api/
+
+## What it does
+
+Get the external balance on goods and services (current USD) for a country, newest years first. Each row has country, year, value and change from the previous calendar year in the same units.
+
+Newest years first. Each row has country, year, value and change from the previous calendar year in the same units. Missing prior years give null change.
+
+Each call returns up to 10 rows (set `maxResults` from 1 to 10; the default is 10). Keep the `source` credit when you share results.
+
+## Example
+
+A real call through RapidAPI on 2026-12-26.
+
+Input:
+
+```json
+{
+  "country": "DEU",
+  "maxResults": 3
+}
+```
+
+Output:
+
+```json
+{
+  "count": 3,
+  "results": [
+    {
+      "country": "DEU",
+      "year": 2025,
+      "value": 113361038312.549,
+      "change": -56289111598.388016,
+      "source": "Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated."
+    },
+    {
+      "country": "DEU",
+      "year": 2024,
+      "value": 169650149910.937,
+      "change": 1693450203.0910034,
+      "source": "Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated."
+    },
+    {
+      "country": "DEU",
+      "year": 2023,
+      "value": 167956699707.846,
+      "change": 81312910810.95851,
+      "source": "Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated."
+    }
+  ],
+  "source": "Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://trade-balance-by-country-world-bank.p.rapidapi.com/trade-balance' \
+  -H 'X-RapidAPI-Key: YOUR_RAPIDAPI_KEY' \
+  -H 'X-RapidAPI-Host: trade-balance-by-country-world-bank.p.rapidapi.com' \
+  -H 'Content-Type: application/json' \
+  -d '{"country": "DEU", "maxResults": 3}'
+```
+
+## Price
+
+Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.00115 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/trade-balance-by-country-world-bank and send it in the X-RapidAPI-Key header.
+
+## Data source
+
+Adapted from World Bank, World Development Indicators, External balance on goods and services (current USD) (https://data.worldbank.org/indicator/NE.RSB.GNFS.CD), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Annual differences calculated.
+
+## Where to get it
+
+- [Buy and get a key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/trade-balance-by-country-world-bank)
+- [Use it from an AI assistant: the MCP server data-apis-mcp (tool `trade_balance`)](https://dylanpulver.github.io/data-apis-mcp/)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# data-apis-mcp (MCP server)
+
+> An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.
+
+Page: https://dylanpulver.github.io/data-apis-mcp/
+
+## What it does
+
+An MCP server that gives AI assistants seven public-data tools. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every API has a free Basic plan of 20 calls a month.
+
+No dependencies: one file, Node 18 or newer. MIT licensed. Listed in the official MCP Registry as io.github.dylanpulver/data-apis-mcp.
+
+Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`.
+
+Without `RAPIDAPI_KEY` set, each tool returns a short message with the page to subscribe on.
+
+The key goes only to `https://<api>.p.rapidapi.com` in the `X-RapidAPI-Key` header. Redirects are refused, so it is never sent to another host. The server writes nothing to disk and never logs your key, your arguments or the results.
+
+## Install
+
+Claude Desktop, Cursor, or any client that takes a JSON config:
+
+```
+{
+  "mcpServers": {
+    "data-apis": {
+      "command": "npx",
+      "args": ["-y", "github:dylanpulver/data-apis-mcp"],
+      "env": { "RAPIDAPI_KEY": "your-rapidapi-key" }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```
+claude mcp add data-apis -e RAPIDAPI_KEY=your-rapidapi-key -- npx -y github:dylanpulver/data-apis-mcp
+```
+
+## Price
+
+The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every API has a free Basic plan of 20 calls a month (hard limit), and a pay-per-use plan priced per call on its page.
+
+## Where to get it
+
+- [Source and install (GitHub)](https://github.com/dylanpulver/data-apis-mcp)
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dylanpulver/data-apis-mcp)
+- [Latest release with the one-click .mcpb bundle](https://github.com/dylanpulver/data-apis-mcp/releases/latest)
+- [Website Screenshot API (scrolls first): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/full-page-screenshot-scrolls-first)
+- [Website Screenshot API (scrolls first): page with an example](https://dylanpulver.github.io/website-screenshot-api/)
+- [EU Tenders API (TED): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/eu-tender-search-ted)
+- [EU Tenders API (TED): page with an example](https://dylanpulver.github.io/eu-tenders-api/)
+- [Contractor License Lookup API (Oregon, Washington, Texas): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx)
+- [Contractor License Lookup API (Oregon, Washington, Texas): page with an example](https://dylanpulver.github.io/contractor-license-api/)
+- [Domain Rank API (Majestic Million): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million)
+- [Domain Rank API (Majestic Million): page with an example](https://dylanpulver.github.io/domain-rank-api/)
+- [Sweden Jobs API (Platsbanken): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/sweden-job-ads-platsbanken)
+- [Sweden Jobs API (Platsbanken): page with an example](https://dylanpulver.github.io/sweden-jobs-api/)
+- [Wikipedia Pageviews API (trends and spikes): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends)
+- [Wikipedia Pageviews API (trends and spikes): page with an example](https://dylanpulver.github.io/wikipedia-pageviews-api/)
+- [Trade Balance by Country API (World Bank): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/trade-balance-by-country-world-bank)
+- [Trade Balance by Country API (World Bank): page with an example](https://dylanpulver.github.io/trade-balance-api/)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# PDF to Markdown Converter (scans, tables, page markers)
+
+> Convert PDFs and scans to Markdown, with data tables written as Markdown and optional page markers.
+
+Page: https://dylanpulver.github.io/pdf-to-markdown/
+
+## What it does
+
+Convert PDFs and scans from public links or store keys to Markdown, with data tables written as Markdown and optional page markers. Where a page has selectable text, the tool compares its numbers and signs with the Markdown, reads the page again if they differ, and warns if much still differs.
+
+It can read scans, put columns in reading order, write data tables as Markdown and transcribe formulas as LaTeX. You can also submit PNG, JPEG, WebP and GIF files; each image counts as a file with one page.
+
+Use `urls` for public HTTP or HTTPS links, or `files` for store keys and public upload URLs. The defaults are 50 MiB per file (`maxFileMb`) and the first 200 pages (`maxPagesPerFile`); the maximum settings are 200 MiB and 1000 pages.
+
+Each processed file gets a dataset row. Check `ok`, `error` and `warnings` first. The row includes the supplied URL or key, title if available, total pages, pages read, word and table counts, link destinations and Markdown.
+
+What to check: poor scans and dense formulas can be misread. Charts without printed values cannot supply exact numbers. A single wrong number on a page full of numbers can pass without a warning. Check figures that matter against the PDF. Files that need a password cannot be read.
+
+Images and text are sent to OpenAI's API to be read. OpenAI may keep what it receives for up to 30 days to check for abuse. The text is stored only in your run's results.
+
+## Example
+
+A real run on Apify on 2026-12-21. Long text fields are trimmed and marked.
+
+Input:
+
+```json
+{
+  "urls": [
+    "https://www.federalreserve.gov/releases/h41/20251211/h41.pdf"
+  ],
+  "maxPagesPerFile": 3,
+  "pageMarkers": true,
+  "maxFileMb": 50
+}
+```
+
+Output:
+
+```json
+[
+  {
+    "url": "https://www.federalreserve.gov/releases/h41/20251211/h41.pdf",
+    "ok": true,
+    "title": null,
+    "pages": 11,
+    "pagesRead": 3,
+    "words": 1304,
+    "tables": 3,
+    "links": [],
+    "markdown": "<!-- Page 1 -->\n\n# FEDERAL RESERVE statistical release\n\nH.4.1\n\n## Factors Affecting Reserve Balances of Depository Institutions and Condition Statement of Federal Reserve Banks\n\nDecember 11, 2025\n\n### 1. Factors Affecting Reserve Balances of Depository Institutions\n\nMillions of dollars\n\n| Reserve Bank credit, related items, and reserve balances of depository institutions at Federal Reserve Banks | Averages of daily figures — Week ended Dec 10, 2025 | Averages of daily figures — Change from week ended Dec 3, 2025 | Averages of daily figures — Change from week ended Dec 11, 2024 | Wednesday Dec …(trimmed)",
+    "warnings": [
+      "Page 1: some numbers may be missing or wrong.",
+      "Page 2: some numbers may be missing or wrong.",
+      "Stopped at maxPagesPerFile."
+    ],
+    "error": null
+  }
+]
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://api.apify.com/v2/actors/dylanpulver~pdf-to-markdown/run-sync-get-dataset-items' \
+  -H 'Authorization: Bearer YOUR_APIFY_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"urls": ["https://www.federalreserve.gov/releases/h41/20251211/h41.pdf"], "maxPagesPerFile": 3, "pageMarkers": true, "maxFileMb": 50}'
+```
+
+## Price
+
+US$0.005 per converted file plus US$0.006 per page read and returned, on the Apify Store. Failed files and blank pages are free. One 20-page PDF costs US$0.125 if all pages are returned. The free Apify plan allows 10 pages per run across all files.
+
+## Where to get it
+
+- [Run it on the Apify Store](https://apify.com/dylanpulver/pdf-to-markdown)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Website to Markdown (main text, site crawl, changed pages)
+
+> Turn public web pages into clean Markdown, paying only for pages with text.
+
+Page: https://dylanpulver.github.io/website-to-markdown/
+
+## What it does
+
+Turn public web pages into Markdown with metadata and a text fingerprint. Looks for the main section or article and removes common menus, footers and cookie notices. Follows same-site links; with onlyChanged and earlier fingerprints, returns only new or changed pages with text.
+
+Give it websites or individual page addresses. Each result has the page URL, title, description, main text in Markdown, word count and a text fingerprint. Language and modification date come from the page when available.
+
+It keeps headings, lists, tables, links and code. Unusual layouts can leave unwanted text or hide useful sections.
+
+It checks robots.txt and follows links and redirects only within one website. It uses plain HTTP requests and runs no JavaScript: an empty app shell gets a free `needs-javascript` row.
+
+Change checks: set `onlyChanged` to `true` and supply `previousFingerprints` (previous result URLs mapped to fingerprints). Only new or changed pages with text are returned and charged in this mode.
+
+Each site gets 20 page attempts by default, adjustable from 1 to 100. A run stops after 500 page attempts or 300 seconds of crawling.
+
+## Example
+
+A real run on Apify on 2026-12-20. Long text fields are trimmed and marked.
+
+Input:
+
+```json
+{
+  "startUrls": [
+    "https://docs.apify.com/platform/actors"
+  ],
+  "maxPagesPerSite": 2,
+  "maxDepth": 2,
+  "onlyChanged": false,
+  "maxTotalPages": 500,
+  "maxRunSeconds": 300
+}
+```
+
+Output:
+
+```json
+[
+  {
+    "url": "https://docs.apify.com/actors",
+    "title": "Actors | Platform | Apify Documentation",
+    "description": "Learn how to develop, run and share serverless cloud programs. Create your own web scraping and automation tools and publish them on the Apify platform.",
+    "markdown": "# Actors\n\nCopy for LLM\n\nActors are serverless cloud programs that take a structured JSON input, perform a task (web scraping, browser automation, data processing, and more), and optionally produce a structured output. Run them manually in [Apify Console](https://console.apify.com/actors), through the [API](https://docs.apify.com/api) or [CLI](https://docs.apify.com/cli), or on a [schedule](https://docs.apify.com/actors/running/schedules), and combine them into larger automations.\n\nAdditional context\n\nFor more context, read the [Actor whitepaper](https://whitepaper.actor/).\n\n## Actor lifecycle …(trimmed)",
+    "wordCount": 384,
+    "language": "en",
+    "lastModified": "Sat, 19 Dec 2026 07:53:47 GMT",
+    "fingerprint": "013dfa2774ab5abb1b094cfb2b84180dea9ff9e0bfa4a2a256eea32355d5008a",
+    "status": "ok"
+  }
+]
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://api.apify.com/v2/actors/dylanpulver~website-markdown/run-sync-get-dataset-items' \
+  -H 'Authorization: Bearer YOUR_APIFY_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"startUrls": ["https://docs.apify.com/platform/actors"], "maxPagesPerSite": 2, "maxDepth": 2, "onlyChanged": false, "maxTotalPages": 500, "maxRunSeconds": 300}'
+```
+
+## Price
+
+US$0.001 per page returned with text, on the Apify Store. Failed and empty pages are free. A run that returns 20 pages with text costs US$0.020.
+
+## Where to get it
+
+- [Run it on the Apify Store](https://apify.com/dylanpulver/website-markdown)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Image to text (OCR)
+
+> Read printed text in PNG, JPEG, WebP, GIF and PDF files, returned as Markdown.
+
+Page: https://dylanpulver.github.io/image-to-text/
+
+## What it does
+
+Read printed text in PNG, JPEG, WebP, GIF and PDF files. Get Markdown, word counts and warnings in one row per file.
+
+Give it a photo, screenshot, scan or PDF. It reads the printed words and returns Markdown in one row per file it reads. For a GIF, it reads only the first frame.
+
+Each row includes the source, PDF title if available, total pages, pages read, word and table counts, links and Markdown. Check `ok`, `error` and `warnings` first.
+
+The size limit is 50 MiB per file by default (`maxFileMb` up to 200). For PDFs, `maxPagesPerFile` defaults to 200 and can go up to 1000.
+
+What can go wrong: handwriting and tiny text can be misread, and the reader may quietly fix a word misspelled in print. A chart without printed values cannot give you exact numbers. Compare important figures with the original, even when there is no warning.
+
+Images, PDF page images and any selectable text go to OpenAI's API. OpenAI may keep them for up to 30 days to check for abuse. Apify stores the results in your run.
+
+## Example
+
+A real run on Apify on 2026-12-20. Long text fields are trimmed and marked.
+
+Input:
+
+```json
+{
+  "urls": [
+    "https://www.weather.gov/images/safety/heatindexchart-650.jpg"
+  ],
+  "maxPagesPerFile": 200,
+  "pageMarkers": false,
+  "maxFileMb": 50
+}
+```
+
+Output:
+
+```json
+[
+  {
+    "url": "https://www.weather.gov/images/safety/heatindexchart-650.jpg",
+    "ok": true,
+    "title": null,
+    "pages": 1,
+    "pagesRead": 1,
+    "words": 188,
+    "tables": 1,
+    "links": [],
+    "markdown": "NWS Heat Index\n\nTemperature (°F)\n\n| Relative Humidity (%) | 80 | 82 | 84 | 86 | 88 | 90 | 92 | 94 | 96 | 98 | 100 | 102 | 104 | 106 | 108 | 110 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 40 | 80 | 81 | 83 | 85 | 88 | 91 | 94 | 97 | 101 | 105 | 109 | 114 | 119 | 124 | 130 | 136 |\n| 45 | 80 | 82 | 84 | 87 | 89 | 93 | 96 | 100 | 104 | 109 | 114 | 119 | 124 | 130 | 137 | |\n| 50 | 81 | 83 | 85 | 88 | 91 | 95 | 99 | 103 | 108 | 113 | 118 | 124 | 131 | 137 | | |\n| 55 | 81 | 83 | 86 | 89 | 93 | 97 | 101 | 106 | 112 | 117 | 124 | 130 | 137 | | | |\n| 60 | 82 | 84 | 88 | 91 | 95 | 100 | 105 | 110 | 116 | 123 | 129 | 137 | | | | |\n| 65 | 82 | 85 | 89 | 93 | 98 | 103 | 108 …(trimmed)",
+    "warnings": [],
+    "error": null
+  }
+]
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://api.apify.com/v2/actors/dylanpulver~image-to-text/run-sync-get-dataset-items' \
+  -H 'Authorization: Bearer YOUR_APIFY_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"urls": ["https://www.weather.gov/images/safety/heatindexchart-650.jpg"], "maxPagesPerFile": 200, "pageMarkers": false, "maxFileMb": 50}'
+```
+
+## Price
+
+US$0.006 per image or PDF page returned with text, on the Apify Store. 100 images with readable text cost US$0.60. There is no file charge. Blank pages and failed files are free. The free Apify plan allows 10 pages and 40 requests per run across all files.
+
+## Where to get it
+
+- [Run it on the Apify Store](https://apify.com/dylanpulver/image-to-text)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Open jobs from company hiring pages (Greenhouse and Lever)
+
+> Search Greenhouse and Lever jobs by title, company, location and date, with direct links.
+
+Page: https://dylanpulver.github.io/open-jobs/
+
+## What it does
+
+Search Greenhouse and Lever jobs by title, company, location and date. Get job facts and direct links. Free Apify plans get up to 25 jobs per run.
+
+Each result has a job title, employer and link. Follow the link for the description and to apply. This tool does not cover Workday or Ashby.
+
+Coverage measured on December 20, 2026, in the index: Greenhouse 5,591 boards and 190,668 jobs; Lever 301 boards and 20,627 jobs. The counts are snapshots.
+
+Title words and phrases match anywhere in the title, ignoring case. Use `companies` for exact names and `locations` for parts of a place name. Results start with the newest posting dates. The default is 100 results and the maximum is 5,000, subject to your plan and spending limit.
+
+The index is designed for a daily refresh. By default each result gets a live check before delivery; closed jobs and jobs that cannot be confirmed are skipped. A job may close after a check.
+
+The board directory comes from storesignalhq/ats-job-boards (https://github.com/storesignalhq/ats-job-boards), licensed under CC BY 4.0.
+
+## Example
+
+A real run on Apify on 2026-12-21.
+
+Input:
+
+```json
+{
+  "titleWords": [
+    "software engineer"
+  ],
+  "locations": [
+    "remote us"
+  ],
+  "companies": [
+    "Affirm"
+  ],
+  "maxResults": 1,
+  "titleMatch": "any",
+  "remoteOnly": false,
+  "checkStillOpen": true
+}
+```
+
+Output:
+
+```json
+[
+  {
+    "id": "8230078003",
+    "source": "greenhouse",
+    "company": "Affirm",
+    "title": "Senior Software Engineer, Backend (Code Standards)",
+    "location": "Remote US",
+    "posted": "2026-12-18T21:32:07.000Z",
+    "updated": "2026-12-18T21:32:07.000Z",
+    "link": "https://job-boards.greenhouse.io/affirm/jobs/8230078003",
+    "firstSeen": "2026-12-20T21:39:07.447Z",
+    "checkedAt": "2026-12-21T00:05:55.657Z",
+    "checkedBy": "live"
+  }
+]
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://api.apify.com/v2/actors/dylanpulver~open-jobs/run-sync-get-dataset-items' \
+  -H 'Authorization: Bearer YOUR_APIFY_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"titleWords": ["software engineer"], "locations": ["remote us"], "companies": ["Affirm"], "maxResults": 1, "titleMatch": "any", "remoteOnly": false, "checkStillOpen": true}'
+```
+
+## Price
+
+US$0.002 per returned job, on the Apify Store. A thousand results cost US$2.00. Skipped duplicates cost nothing. With the live check on (the default), closed jobs cost nothing. Free Apify plans get up to 25 jobs per run.
+
+## Where to get it
+
+- [Run it on the Apify Store](https://apify.com/dylanpulver/open-jobs)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt
+
+
+# Shopify store policy checker
+
+> Find conflicting answers across a Shopify store's policies and help pages, with exact quotes and links.
+
+Page: https://dylanpulver.github.io/shopify-policy-checker/
+
+## What it does
+
+Compare Shopify store policies and help pages with exact quotes and links. Find conflicting answers, possible email typos and blank policies.
+
+Enter the public address of each Shopify store you want to check. It reads up to 12 pages per store: the home page, refund policy, shipping policy, terms of service and contact information, plus the store's own `/pages/` addresses linked from the home page that mention FAQs, shipping, delivery, returns, refunds, exchanges, warranties or contact details. It respects robots.txt.
+
+It looks for different answers about return and refund windows, exchanges, free shipping minimums, shipping costs, shipping times, warranties and contact details. It also flags blank policies and email domains that differ from the store domain by one missing, extra, changed or swapped letter.
+
+OpenAI reads the public page text and reviews proposed conflicts a second time. Both quotes must appear word for word in the text read from the linked pages.
+
+It reads the HTML and misses text loaded only by JavaScript. It does not test checkout, inspect private pages or decide which rule is correct. Findings are leads: open the two links in each finding and read the quotes in context before changing a page.
+
+## Example
+
+This example is the one in the Apify listing: a made-up store, to show the shape of a row with one finding.
+
+Input:
+
+```json
+{
+  "stores": [
+    "https://bristlefern.example"
+  ]
+}
+```
+
+Output:
+
+```json
+{
+  "store": "https://bristlefern.example",
+  "checkedAt": "2026-11-03T16:20:00.000Z",
+  "pagesRead": [
+    "https://bristlefern.example/",
+    "https://bristlefern.example/policies/shipping-policy",
+    "https://bristlefern.example/pages/parcel-faq"
+  ],
+  "conflicts": [
+    {
+      "topic": "shipping cost",
+      "a": {
+        "quote": "Standard delivery anywhere in Ireland costs €4.",
+        "url": "https://bristlefern.example/policies/shipping-policy"
+      },
+      "b": {
+        "quote": "We charge €6 for standard delivery in Ireland.",
+        "url": "https://bristlefern.example/pages/parcel-faq"
+      },
+      "why": "The same delivery service costs €4 on one page and €6 on the other."
+    }
+  ],
+  "emailSlips": [],
+  "blankPolicies": [],
+  "status": "checked",
+  "note": "Only the listed pages were read. Check findings in context."
+}
+```
+
+Call it:
+
+```sh
+curl -X POST 'https://api.apify.com/v2/actors/dylanpulver~store-check/run-sync-get-dataset-items' \
+  -H 'Authorization: Bearer YOUR_APIFY_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"stores": ["https://bristlefern.example"]}'
+```
+
+## Price
+
+US$0.50 per completed store check, on the Apify Store, even if the check finds no conflicts. Blocked, missing or unrecognized stores and failed comparisons cost nothing. Free Apify plans can check one store per run.
+
+## Where to get it
+
+- [Run it on the Apify Store](https://apify.com/dylanpulver/store-check)
+
+---
+Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt

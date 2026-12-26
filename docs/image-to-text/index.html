@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to text (OCR): Read printed text in PNG, JPEG, WebP, GIF and PDF files, returned as Markdown.</title>
+<meta name="description" content="Read printed text in PNG, JPEG, WebP, GIF and PDF files. Get Markdown, word counts and warnings in one row per file.">
+<link rel="canonical" href="https://dylanpulver.github.io/image-to-text/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/image-to-text/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Image to text (OCR)",
+ "description": "Read printed text in PNG, JPEG, WebP, GIF and PDF files. Get Markdown, word counts and warnings in one row per file.",
+ "url": "https://dylanpulver.github.io/image-to-text/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "image to text, OCR API, photo to text, table from image, receipt OCR",
+ "sameAs": [
+  "https://apify.com/dylanpulver/image-to-text"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Image to text (OCR)</h1>
+<p class="tag">Read printed text in PNG, JPEG, WebP, GIF and PDF files, returned as Markdown.</p>
+<h2>What it does</h2>
+<p>Read printed text in PNG, JPEG, WebP, GIF and PDF files. Get Markdown, word counts and warnings in one row per file.</p>
+<p>Give it a photo, screenshot, scan or PDF. It reads the printed words and returns Markdown in one row per file it reads. For a GIF, it reads only the first frame.</p>
+<p>Each row includes the source, PDF title if available, total pages, pages read, word and table counts, links and Markdown. Check <code>ok</code>, <code>error</code> and <code>warnings</code> first.</p>
+<p>The size limit is 50 MiB per file by default (<code>maxFileMb</code> up to 200). For PDFs, <code>maxPagesPerFile</code> defaults to 200 and can go up to 1000.</p>
+<p>What can go wrong: handwriting and tiny text can be misread, and the reader may quietly fix a word misspelled in print. A chart without printed values cannot give you exact numbers. Compare important figures with the original, even when there is no warning.</p>
+<p>Images, PDF page images and any selectable text go to OpenAI&#x27;s API. OpenAI may keep them for up to 30 days to check for abuse. Apify stores the results in your run.</p>
+<h2>Example</h2>
+<p>A real run on Apify on 2026-12-20. Long text fields are trimmed and marked.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://www.weather.gov/images/safety/heatindexchart-650.jpg&quot;
+  ],
+  &quot;maxPagesPerFile&quot;: 200,
+  &quot;pageMarkers&quot;: false,
+  &quot;maxFileMb&quot;: 50
+}</code></pre>
+<h3>Output</h3>
+<pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.weather.gov/images/safety/heatindexchart-650.jpg&quot;,
+    &quot;ok&quot;: true,
+    &quot;title&quot;: null,
+    &quot;pages&quot;: 1,
+    &quot;pagesRead&quot;: 1,
+    &quot;words&quot;: 188,
+    &quot;tables&quot;: 1,
+    &quot;links&quot;: [],
+    &quot;markdown&quot;: &quot;NWS Heat Index\n\nTemperature (°F)\n\n| Relative Humidity (%) | 80 | 82 | 84 | 86 | 88 | 90 | 92 | 94 | 96 | 98 | 100 | 102 | 104 | 106 | 108 | 110 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 40 | 80 | 81 | 83 | 85 | 88 | 91 | 94 | 97 | 101 | 105 | 109 | 114 | 119 | 124 | 130 | 136 |\n| 45 | 80 | 82 | 84 | 87 | 89 | 93 | 96 | 100 | 104 | 109 | 114 | 119 | 124 | 130 | 137 | |\n| 50 | 81 | 83 | 85 | 88 | 91 | 95 | 99 | 103 | 108 | 113 | 118 | 124 | 131 | 137 | | |\n| 55 | 81 | 83 | 86 | 89 | 93 | 97 | 101 | 106 | 112 | 117 | 124 | 130 | 137 | | | |\n| 60 | 82 | 84 | 88 | 91 | 95 | 100 | 105 | 110 | 116 | 123 | 129 | 137 | | | | |\n| 65 | 82 | 85 | 89 | 93 | 98 | 103 | 108 …(trimmed)&quot;,
+    &quot;warnings&quot;: [],
+    &quot;error&quot;: null
+  }
+]</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://api.apify.com/v2/actors/dylanpulver~image-to-text/run-sync-get-dataset-items&#x27; \
+  -H &#x27;Authorization: Bearer YOUR_APIFY_TOKEN&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://www.weather.gov/images/safety/heatindexchart-650.jpg&quot;], &quot;maxPagesPerFile&quot;: 200, &quot;pageMarkers&quot;: false, &quot;maxFileMb&quot;: 50}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">US$0.006 per image or PDF page returned with text, on the Apify Store. 100 images with readable text cost US$0.60. There is no file charge. Blank pages and failed files are free. The free Apify plan allows 10 pages and 40 requests per run across all files.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://apify.com/dylanpulver/image-to-text">Run it on the Apify Store</a><br><code>https://apify.com/dylanpulver/image-to-text</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

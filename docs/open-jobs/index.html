@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open jobs from company hiring pages (Greenhouse and Lever): Search Greenhouse and Lever jobs by title, company, location and date, with direct links.</title>
+<meta name="description" content="Search Greenhouse and Lever jobs by title, company, location and date. Get job facts and direct links. Free Apify plans get up to 25 jobs per run.">
+<link rel="canonical" href="https://dylanpulver.github.io/open-jobs/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/open-jobs/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Open jobs from company hiring pages (Greenhouse and Lever)",
+ "description": "Search Greenhouse and Lever jobs by title, company, location and date. Get job facts and direct links. Free Apify plans get up to 25 jobs per run.",
+ "url": "https://dylanpulver.github.io/open-jobs/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "job postings API, Greenhouse jobs, Lever jobs, ATS job scraper, remote jobs",
+ "sameAs": [
+  "https://apify.com/dylanpulver/open-jobs"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Open jobs from company hiring pages (Greenhouse and Lever)</h1>
+<p class="tag">Search Greenhouse and Lever jobs by title, company, location and date, with direct links.</p>
+<h2>What it does</h2>
+<p>Search Greenhouse and Lever jobs by title, company, location and date. Get job facts and direct links. Free Apify plans get up to 25 jobs per run.</p>
+<p>Each result has a job title, employer and link. Follow the link for the description and to apply. This tool does not cover Workday or Ashby.</p>
+<p>Coverage measured on December 20, 2026, in the index: Greenhouse 5,591 boards and 190,668 jobs; Lever 301 boards and 20,627 jobs. The counts are snapshots.</p>
+<p>Title words and phrases match anywhere in the title, ignoring case. Use <code>companies</code> for exact names and <code>locations</code> for parts of a place name. Results start with the newest posting dates. The default is 100 results and the maximum is 5,000, subject to your plan and spending limit.</p>
+<p>The index is designed for a daily refresh. By default each result gets a live check before delivery; closed jobs and jobs that cannot be confirmed are skipped. A job may close after a check.</p>
+<p>The board directory comes from storesignalhq/ats-job-boards (https://github.com/storesignalhq/ats-job-boards), licensed under CC BY 4.0.</p>
+<h2>Example</h2>
+<p>A real run on Apify on 2026-12-21.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;titleWords&quot;: [
+    &quot;software engineer&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;remote us&quot;
+  ],
+  &quot;companies&quot;: [
+    &quot;Affirm&quot;
+  ],
+  &quot;maxResults&quot;: 1,
+  &quot;titleMatch&quot;: &quot;any&quot;,
+  &quot;remoteOnly&quot;: false,
+  &quot;checkStillOpen&quot;: true
+}</code></pre>
+<h3>Output</h3>
+<pre><code>[
+  {
+    &quot;id&quot;: &quot;8230078003&quot;,
+    &quot;source&quot;: &quot;greenhouse&quot;,
+    &quot;company&quot;: &quot;Affirm&quot;,
+    &quot;title&quot;: &quot;Senior Software Engineer, Backend (Code Standards)&quot;,
+    &quot;location&quot;: &quot;Remote US&quot;,
+    &quot;posted&quot;: &quot;2026-12-18T21:32:07.000Z&quot;,
+    &quot;updated&quot;: &quot;2026-12-18T21:32:07.000Z&quot;,
+    &quot;link&quot;: &quot;https://job-boards.greenhouse.io/affirm/jobs/8230078003&quot;,
+    &quot;firstSeen&quot;: &quot;2026-12-20T21:39:07.447Z&quot;,
+    &quot;checkedAt&quot;: &quot;2026-12-21T00:05:55.657Z&quot;,
+    &quot;checkedBy&quot;: &quot;live&quot;
+  }
+]</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://api.apify.com/v2/actors/dylanpulver~open-jobs/run-sync-get-dataset-items&#x27; \
+  -H &#x27;Authorization: Bearer YOUR_APIFY_TOKEN&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;titleWords&quot;: [&quot;software engineer&quot;], &quot;locations&quot;: [&quot;remote us&quot;], &quot;companies&quot;: [&quot;Affirm&quot;], &quot;maxResults&quot;: 1, &quot;titleMatch&quot;: &quot;any&quot;, &quot;remoteOnly&quot;: false, &quot;checkStillOpen&quot;: true}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">US$0.002 per returned job, on the Apify Store. A thousand results cost US$2.00. Skipped duplicates cost nothing. With the live check on (the default), closed jobs cost nothing. Free Apify plans get up to 25 jobs per run.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://apify.com/dylanpulver/open-jobs">Run it on the Apify Store</a><br><code>https://apify.com/dylanpulver/open-jobs</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

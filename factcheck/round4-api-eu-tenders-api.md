@@ -1,0 +1,3 @@
+VERDICT: PASS
+### EU Tenders API (TED)
+OK

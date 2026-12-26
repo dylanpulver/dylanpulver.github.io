@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contractor License Lookup API (Oregon, Washington, Texas): Search contractor license records from three state agencies, refreshed daily.</title>
+<meta name="description" content="Search three states&#x27; license records in one place with daily updates. Get license type, business name, expiration date and a source link. Oregon also includes bond and insurance details. Texas records lack status, so set &quot;status&quot; to &quot;all&quot; to include them.">
+<link rel="canonical" href="https://dylanpulver.github.io/contractor-license-api/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/contractor-license-api/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Contractor License Lookup API (Oregon, Washington, Texas)",
+ "description": "Search three states' license records in one place with daily updates. Get license type, business name, expiration date and a source link. Oregon also includes bond and insurance details. Texas records lack status, so set \"status\" to \"all\" to include them.",
+ "url": "https://dylanpulver.github.io/contractor-license-api/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "contractor license lookup API, Oregon CCB, Washington L&I, Texas TDLR, license verification",
+ "offers": {
+  "@type": "Offer",
+  "price": "0.02",
+  "priceCurrency": "USD",
+  "description": "per call on the pay-per-use plan; free plan of 20 calls a month"
+ },
+ "sameAs": [
+  "https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Contractor License Lookup API (Oregon, Washington, Texas)</h1>
+<p class="tag">Search contractor license records from three state agencies, refreshed daily.</p>
+<h2>What it does</h2>
+<p>Search three states&#x27; license records in one place with daily updates. Get license type, business name, expiration date and a source link. Oregon also includes bond and insurance details. Texas records lack status, so set &quot;status&quot; to &quot;all&quot; to include them.</p>
+<p>Search public contractor license records from three state agencies, refreshed daily: Oregon Construction Contractors Board, Washington Labor &amp; Industries and Texas TDLR.</p>
+<p>Look up a license number, or search by business name, license type, city, county, ZIP code, status and expiration window. Results include license type and class, status, issue and expiration dates, business name, city, county and ZIP, the source name and link (Washington rows link to the official license lookup), and for Oregon, bond and insurance companies and expiration dates.</p>
+<p>What it does not include: street addresses, phone numbers, email addresses or separate owner names. A public business name can be a person&#x27;s name.</p>
+<p>Texas records carry an expiration date but no status, so they show <code>unknown</code> and the default <code>active</code> filter leaves them out: use <code>&quot;status&quot;: &quot;all&quot;</code> (every status) or <code>&quot;unknown&quot;</code> (only records without one) for Texas. A future expiration date alone does not confirm a license is active. Washington excludes individual registrations.</p>
+<p>Each call returns up to 10 rows (set <code>maxResults</code> from 1 to 10; the default is 10). Keep the <code>source</code> credit when you share results.</p>
+<h2>Example</h2>
+<p>A real call through RapidAPI on 2026-12-26.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;states&quot;: [
+    &quot;OR&quot;
+  ],
+  &quot;licenseTypes&quot;: [
+    &quot;RGC&quot;
+  ],
+  &quot;city&quot;: &quot;Portland&quot;,
+  &quot;maxResults&quot;: 2
+}</code></pre>
+<h3>Output</h3>
+<pre><code>{
+  &quot;count&quot;: 2,
+  &quot;results&quot;: [
+    {
+      &quot;state&quot;: &quot;OR&quot;,
+      &quot;licenseNumber&quot;: &quot;100310&quot;,
+      &quot;licenseType&quot;: &quot;RGC&quot;,
+      &quot;licenseClass&quot;: &quot;Residential General Contractor&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;issueDate&quot;: &quot;1994-06-22&quot;,
+      &quot;expirationDate&quot;: &quot;2028-07-30&quot;,
+      &quot;businessName&quot;: &quot;HABITAT FOR HUMANITY PORTLAND METRO EAST&quot;,
+      &quot;city&quot;: &quot;PORTLAND&quot;,
+      &quot;county&quot;: &quot;Multnomah&quot;,
+      &quot;zip&quot;: &quot;97211&quot;,
+      &quot;bondCompany&quot;: &quot;TRAVELERS CASUALTY &amp; SURETY CO OF AMERICA&quot;,
+      &quot;bondExpirationDate&quot;: &quot;2028-07-30&quot;,
+      &quot;insuranceCompany&quot;: &quot;ACE AMERICAN INSURANCE CO&quot;,
+      &quot;insuranceExpirationDate&quot;: &quot;2027-04-01&quot;,
+      &quot;sourceName&quot;: &quot;Oregon CCB Active Licenses&quot;,
+      &quot;sourceUrl&quot;: &quot;https://data.oregon.gov/business/CCB-Active-Licenses/g77e-6bhs&quot;,
+      &quot;retrievedAt&quot;: &quot;2026-12-26T08:00:31.144Z&quot;
+    },
+    {
+      &quot;state&quot;: &quot;OR&quot;,
+      &quot;licenseNumber&quot;: &quot;100379&quot;,
+      &quot;licenseType&quot;: &quot;RGC&quot;,
+      &quot;licenseClass&quot;: &quot;Residential General Contractor&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;issueDate&quot;: &quot;1994-06-23&quot;,
+      &quot;expirationDate&quot;: &quot;2027-08-22&quot;,
+      &quot;businessName&quot;: &quot;R &amp; B HOMES INC&quot;,
+      &quot;city&quot;: &quot;PORTLAND&quot;,
+      &quot;county&quot;: &quot;Multnomah&quot;,
+      &quot;zip&quot;: &quot;97219&quot;,
+      &quot;bondCompany&quot;: &quot;WESTERN SURETY COMPANY&quot;,
+      &quot;bondExpirationDate&quot;: &quot;2027-08-22&quot;,
+      &quot;insuranceCompany&quot;: &quot;US SPECIALTY INSURANCE COMPANY&quot;,
+      &quot;insuranceExpirationDate&quot;: &quot;2027-06-19&quot;,
+      &quot;sourceName&quot;: &quot;Oregon CCB Active Licenses&quot;,
+      &quot;sourceUrl&quot;: &quot;https://data.oregon.gov/business/CCB-Active-Licenses/g77e-6bhs&quot;,
+      &quot;retrievedAt&quot;: &quot;2026-12-26T08:00:31.144Z&quot;
+    }
+  ],
+  &quot;source&quot;: &quot;Oregon CCB Active Licenses (public domain); Washington L&amp;I Contractor License Data (ODC Public Domain Dedication); Texas TDLR All Licenses (reused under https://www.tdlr.texas.gov/disclaimer.htm). Each record names its source.&quot;
+}</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://us-contractor-license-lookup-or-wa-tx.p.rapidapi.com/contractor-licenses&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: us-contractor-license-lookup-or-wa-tx.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;states&quot;: [&quot;OR&quot;], &quot;licenseTypes&quot;: [&quot;RGC&quot;], &quot;city&quot;: &quot;Portland&quot;, &quot;maxResults&quot;: 2}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.02 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx and send it in the X-RapidAPI-Key header.</p>
+<h2>Data source</h2>
+<p>Oregon CCB Active Licenses (public domain); Washington L&amp;I Contractor License Data (ODC Public Domain Dedication); Texas TDLR All Licenses (reused under https://www.tdlr.texas.gov/disclaimer.htm). Each record names its source.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx">Buy and get a key on RapidAPI</a><br><code>https://rapidapi.com/dylanryanpulver/api/us-contractor-license-lookup-or-wa-tx</code></li>
+<li><a href="https://dylanpulver.github.io/data-apis-mcp/">Use it from an AI assistant: the MCP server data-apis-mcp (tool <code>search_contractor_licenses</code>)</a><br><code>https://dylanpulver.github.io/data-apis-mcp/</code></li>
+<li><a href="https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview">Postman collection (public workspace)</a><br><code>https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

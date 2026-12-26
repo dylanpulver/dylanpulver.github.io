@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Rank API (Majestic Million): Bulk Majestic Million lookups: global and TLD rank for up to 10 domains a call.</title>
+<meta name="description" content="Check up to 10 domains or URLs per call against the daily Majestic Million. Each match includes current and previous global and TLD ranks, so you can see changes without saving earlier lists. You also get referring subnet and IP counts.">
+<link rel="canonical" href="https://dylanpulver.github.io/domain-rank-api/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/domain-rank-api/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Domain Rank API (Majestic Million)",
+ "description": "Check up to 10 domains or URLs per call against the daily Majestic Million. Each match includes current and previous global and TLD ranks, so you can see changes without saving earlier lists. You also get referring subnet and IP counts.",
+ "url": "https://dylanpulver.github.io/domain-rank-api/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "domain rank API, Majestic Million, link popularity, TLD rank, referring subnets, bulk domain check",
+ "offers": {
+  "@type": "Offer",
+  "price": "0.02",
+  "priceCurrency": "USD",
+  "description": "per call on the pay-per-use plan; free plan of 20 calls a month"
+ },
+ "sameAs": [
+  "https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Domain Rank API (Majestic Million)</h1>
+<p class="tag">Bulk Majestic Million lookups: global and TLD rank for up to 10 domains a call.</p>
+<h2>What it does</h2>
+<p>Check up to 10 domains or URLs per call against the daily Majestic Million. Each match includes current and previous global and TLD ranks, so you can see changes without saving earlier lists. You also get referring subnet and IP counts.</p>
+<p>The Majestic Million is a daily list of the million domains with the most referring subnets. Rank 1 is highest. This measures link popularity, not website traffic, Ahrefs DR or Moz DA.</p>
+<p>Send domains or http(s) URLs. Each is reduced to its registrable domain (<code>www.bbc.co.uk</code> becomes <code>bbc.co.uk</code>) and checked once. Each row has <code>found</code> and the dataset date. Found domains also have the global and TLD rank, the previous ranks, and referring subnets and IPs. Domains not in the list come back with <code>found: false</code> and those fields empty.</p>
+<p>Your domains are not visited and not sent to Majestic.</p>
+<p>Each call returns up to 10 rows (set <code>maxResults</code> from 1 to 10; the default is 10). Keep the <code>source</code> credit when you share results.</p>
+<h2>Example</h2>
+<p>A real call through RapidAPI on 2026-12-26.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;domains&quot;: [
+    &quot;github.com&quot;,
+    &quot;https://www.wikipedia.org/&quot;,
+    &quot;unranked-example.invalid&quot;
+  ]
+}</code></pre>
+<h3>Output</h3>
+<pre><code>{
+  &quot;count&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;domain&quot;: &quot;github.com&quot;,
+      &quot;found&quot;: true,
+      &quot;globalRank&quot;: 10,
+      &quot;tldRank&quot;: 10,
+      &quot;tld&quot;: &quot;com&quot;,
+      &quot;refSubNets&quot;: 246480,
+      &quot;refIPs&quot;: 606550,
+      &quot;prevGlobalRank&quot;: 10,
+      &quot;prevTldRank&quot;: 10,
+      &quot;datasetDate&quot;: &quot;2026-12-26&quot;,
+      &quot;attribution&quot;: &quot;Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).&quot;
+    },
+    {
+      &quot;domain&quot;: &quot;wikipedia.org&quot;,
+      &quot;found&quot;: true,
+      &quot;globalRank&quot;: 11,
+      &quot;tldRank&quot;: 1,
+      &quot;tld&quot;: &quot;org&quot;,
+      &quot;refSubNets&quot;: 219870,
+      &quot;refIPs&quot;: 648969,
+      &quot;prevGlobalRank&quot;: 11,
+      &quot;prevTldRank&quot;: 1,
+      &quot;datasetDate&quot;: &quot;2026-12-26&quot;,
+      &quot;attribution&quot;: &quot;Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).&quot;
+    },
+    {
+      &quot;domain&quot;: &quot;unranked-example.invalid&quot;,
+      &quot;found&quot;: false,
+      &quot;globalRank&quot;: null,
+      &quot;tldRank&quot;: null,
+      &quot;tld&quot;: null,
+      &quot;refSubNets&quot;: null,
+      &quot;refIPs&quot;: null,
+      &quot;prevGlobalRank&quot;: null,
+      &quot;prevTldRank&quot;: null,
+      &quot;datasetDate&quot;: &quot;2026-12-26&quot;,
+      &quot;attribution&quot;: &quot;Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).&quot;
+    }
+  ],
+  &quot;source&quot;: &quot;Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million) under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Keep this credit when you share results.&quot;
+}</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://domain-rank-checker-majestic-million.p.rapidapi.com/domain-rank&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: domain-rank-checker-majestic-million.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;domains&quot;: [&quot;github.com&quot;, &quot;https://www.wikipedia.org/&quot;, &quot;unranked-example.invalid&quot;]}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.02 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million and send it in the X-RapidAPI-Key header.</p>
+<h2>Data source</h2>
+<p>Adapted from the Majestic Million by Majestic (https://majestic.com/reports/majestic-million) under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Keep this credit when you share results.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million">Buy and get a key on RapidAPI</a><br><code>https://rapidapi.com/dylanryanpulver/api/domain-rank-checker-majestic-million</code></li>
+<li><a href="https://dylanpulver.github.io/data-apis-mcp/">Use it from an AI assistant: the MCP server data-apis-mcp (tool <code>domain_rank</code>)</a><br><code>https://dylanpulver.github.io/data-apis-mcp/</code></li>
+<li><a href="https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview">Postman collection (public workspace)</a><br><code>https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

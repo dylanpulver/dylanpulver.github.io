@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wikipedia Pageviews API (trends and spikes): Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.</title>
+<meta name="description" content="Get daily Wikipedia views classified as human for up to 10 articles per call. Each match includes the peak day, a spike flag and 7-day and 30-day changes against the preceding periods, saving you the work of comparing daily counts.">
+<link rel="canonical" href="https://dylanpulver.github.io/wikipedia-pageviews-api/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/wikipedia-pageviews-api/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Wikipedia Pageviews API (trends and spikes)",
+ "description": "Get daily Wikipedia views classified as human for up to 10 articles per call. Each match includes the peak day, a spike flag and 7-day and 30-day changes against the preceding periods, saving you the work of comparing daily counts.",
+ "url": "https://dylanpulver.github.io/wikipedia-pageviews-api/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "Wikipedia pageviews API, topic interest, trend spikes, Wikimedia",
+ "offers": {
+  "@type": "Offer",
+  "price": "0.10",
+  "priceCurrency": "USD",
+  "description": "per call on the pay-per-use plan; free plan of 20 calls a month"
+ },
+ "sameAs": [
+  "https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Wikipedia Pageviews API (trends and spikes)</h1>
+<p class="tag">Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.</p>
+<h2>What it does</h2>
+<p>Get daily Wikipedia views classified as human for up to 10 articles per call. Each match includes the peak day, a spike flag and 7-day and 30-day changes against the preceding periods, saving you the work of comparing daily counts.</p>
+<p>Each found article&#x27;s row has the daily counts, total and daily average, the change over the latest 7 and 30 days against the period before, the peak day and a spike flag. Counts are views Wikimedia classifies as human.</p>
+<p>Use exact article titles (<code>C Sharp (programming language)</code> for C#) or Wikipedia URLs. Send up to 10 entries, duplicates included; titles, their URLs and redirects to the same article are looked up once. Missing articles come back marked <code>missing</code>, with no counts.</p>
+<p>Pageviews do not measure search volume, unique readers or purchase intent.</p>
+<p>Each call returns up to 10 rows (set <code>maxResults</code> from 1 to 10; the default is 10). Keep the <code>source</code> credit when you share results.</p>
+<h2>Example</h2>
+<p>A real call through RapidAPI on 2026-12-26.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;topics&quot;: [
+    &quot;OpenAI&quot;
+  ],
+  &quot;days&quot;: 7
+}</code></pre>
+<h3>Output</h3>
+<pre><code>{
+  &quot;count&quot;: 1,
+  &quot;results&quot;: [
+    {
+      &quot;title&quot;: &quot;OpenAI&quot;,
+      &quot;project&quot;: &quot;en.wikipedia&quot;,
+      &quot;url&quot;: &quot;https://en.wikipedia.org/wiki/OpenAI&quot;,
+      &quot;pageId&quot;: 48795986,
+      &quot;missing&quot;: false,
+      &quot;totalViews&quot;: 50801,
+      &quot;dailyAverage&quot;: 7257.29,
+      &quot;change7dPct&quot;: -6.96,
+      &quot;change30dPct&quot;: -17.32,
+      &quot;peakDay&quot;: &quot;2026-12-21&quot;,
+      &quot;peakViews&quot;: 8746,
+      &quot;spike&quot;: false,
+      &quot;daily&quot;: [
+        {
+          &quot;date&quot;: &quot;2026-12-19&quot;,
+          &quot;views&quot;: 6556
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-20&quot;,
+          &quot;views&quot;: 6322
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-21&quot;,
+          &quot;views&quot;: 8746
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-22&quot;,
+          &quot;views&quot;: 8164
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-23&quot;,
+          &quot;views&quot;: 7471
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;views&quot;: 7132
+        },
+        {
+          &quot;date&quot;: &quot;2026-12-25&quot;,
+          &quot;views&quot;: 6410
+        }
+      ]
+    }
+  ],
+  &quot;source&quot;: &quot;Pageview counts from the Wikimedia Analytics API, CC0 1.0.&quot;
+}</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://wikipedia-pageview-trends.p.rapidapi.com/wiki-interest&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: wikipedia-pageview-trends.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;topics&quot;: [&quot;OpenAI&quot;], &quot;days&quot;: 7}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US$0.10 a call on the pay-per-use plan. Get a key at https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends and send it in the X-RapidAPI-Key header.</p>
+<h2>Data source</h2>
+<p>Pageview counts from the Wikimedia Analytics API, CC0 1.0.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends">Buy and get a key on RapidAPI</a><br><code>https://rapidapi.com/dylanryanpulver/api/wikipedia-pageview-trends</code></li>
+<li><a href="https://dylanpulver.github.io/data-apis-mcp/">Use it from an AI assistant: the MCP server data-apis-mcp (tool <code>wikipedia_pageviews</code>)</a><br><code>https://dylanpulver.github.io/data-apis-mcp/</code></li>
+<li><a href="https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview">Postman collection (public workspace)</a><br><code>https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>
