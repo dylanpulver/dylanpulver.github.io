@@ -2,7 +2,7 @@
   "site": {
     "base": "https://dylanpulver.github.io",
     "title": "Data tools and APIs",
-    "intro": "Small, pay-per-use data tools: seven REST APIs sold on RapidAPI, one MCP server that puts those seven APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.",
+    "intro": "Small, pay-per-use data tools: eight REST APIs sold on RapidAPI (seven data APIs and a pull request fix checker), one MCP server that puts those eight APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.",
     "rapidapi_seller": "https://rapidapi.com/user/dylanryanpulver",
     "apify_seller": "https://apify.com/dylanpulver",
     "postman": "https://www.postman.com/dylanryanpulver-959546/data-apis-screenshots-eu-tenders-contractor-licenses-domain-rank-sweden-jobs-wikipedia-pageviews/overview",
@@ -213,14 +213,44 @@
       "postman": false
     },
     {
+      "slug": "pr-check-api",
+      "kind": "api",
+      "name": "Pull Request Fix Checker API for GitHub (AI review)",
+      "tagline": "Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: `fixes`, `does_not_fix` or `unsure`, with reasons.",
+      "summary": "An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and answers `fixes`, `does_not_fix` or `unsure`. It says `does_not_fix` when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.",
+      "details": [
+        "It reads the pull request's title, the first 8,000 characters of its description, up to three issues in the same repository that the description links (up to 6,000 characters each), the patches GitHub supplies, and selected changed files and tests where space permits; some may be shortened or left out.",
+        "The answer has a short summary, the claim it checked, one to five reasons with file and line where available, a specific input it believes would fail when it found one (not run), and the tests it examined. The row also lists the GitHub CI results available for the head commit; the reviewer does not see them, and nothing runs the tests.",
+        "Read-only: it never comments, pushes or writes to the repository. Public repositories only. A pull request that changes more than 300 files, or whose review material does not fit the review's space, is refused with a 422, and so is one with no readable patch.",
+        "The call waits up to about 140 seconds. If the review is not done by then, the answer is 202 with a `runId`: GET `/pr-check?runId=...` every 30 seconds or so until it gives the review. Ten test runs took about 19 to 35 seconds.",
+        "Tested on three real public pull requests on December 26th, 2026: dotnet/aspnetcore #67075 came back `does_not_fix`, naming the same gap the maintainers gave in their later revert; python/cpython #164496 came back `fixes`; grafana/grafana #123476 came back `does_not_fix`. Three is a small sample: treat the verdict as a careful second reader, not a final answer."
+      ],
+      "example": "pr-check",
+      "rapidapi": "https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review",
+      "host": "pull-request-fix-checker-for-github-ai-review.p.rapidapi.com",
+      "path": "/pr-check",
+      "mcp_tool": "pr_check",
+      "price": "1",
+      "price_text": "Sold on RapidAPI: a free plan of 2 checks a month (hard limit), or US$1 a check on the pay-per-use plan (each POST /pr-check is one check; reading a result with GET is not counted as a check). Get a key at https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review and send it in the X-RapidAPI-Key header.",
+      "offer_note": "per checked pull request on the pay-per-use plan; free plan of 2 checks a month",
+      "data": "Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge.",
+      "keywords": [
+        "pull request review API",
+        "GitHub pull request checker",
+        "AI code review API",
+        "does this PR fix the bug"
+      ],
+      "postman": false
+    },
+    {
       "slug": "data-apis-mcp",
       "kind": "mcp",
       "name": "data-apis-mcp (MCP server)",
-      "tagline": "An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.",
-      "summary": "An MCP server that gives AI assistants seven public-data tools. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every API has a free Basic plan of 20 calls a month.",
+      "tagline": "An MCP server that gives AI assistants the eight APIs above, using your own RapidAPI key.",
+      "summary": "An MCP server that gives AI assistants seven public-data tools and an AI review of GitHub pull requests. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every data API has a free Basic plan of 20 calls a month; the pull request checker's free plan has 2 checks a month, then US$1 a check.",
       "details": [
         "No dependencies: one file, Node 18 or newer. MIT licensed. Listed in the official MCP Registry as io.github.dylanpulver/data-apis-mcp.",
-        "Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`.",
+        "Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`, `pr_check`, and `pr_check_result` (reads a review `pr_check` started but did not finish).",
         "Without `RAPIDAPI_KEY` set, each tool returns a short message with the page to subscribe on.",
         "The key goes only to `https://<api>.p.rapidapi.com` in the `X-RapidAPI-Key` header. Redirects are refused, so it is never sent to another host. The server writes nothing to disk and never logs your key, your arguments or the results."
       ],
@@ -234,7 +264,7 @@
           "code": "claude mcp add data-apis -e RAPIDAPI_KEY=your-rapidapi-key -- npx -y github:dylanpulver/data-apis-mcp"
         }
       ],
-      "price_text": "The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every API has a free Basic plan of 20 calls a month (hard limit), and a pay-per-use plan priced per call on its page.",
+      "price_text": "The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every data API has a free Basic plan of 20 calls a month (hard limit), the pull request checker 2 checks a month, and a pay-per-use plan priced per call on its page.",
       "keywords": [
         "MCP server",
         "Model Context Protocol",

@@ -9,20 +9,23 @@ store = json.loads(subprocess.run(['curl', '-s', 'https://api.apify.com/v2/store
 pricing = """RapidAPI pricing pages read signed out 2026-12-26 (plan, monthly quota, limit type; per-call price):
 domain-rank: FREE 20 hard; PERUSE 0.02 / eu-tenders: FREE 20 hard; PERUSE 0.1 / screenshot: FREE 20 hard; PERUSE 0.015
 sweden-jobs: FREE 20 hard; PERUSE 0.02 / trade-balance: FREE 20 hard; PERUSE 0.00115 / contractor-licenses: FREE 20 hard; PERUSE 0.02
-wikipedia-pageviews: FREE 20 hard; PERUSE 0.1"""
+wikipedia-pageviews: FREE 20 hard; PERUSE 0.1
+pr-check (read signed out 2026-12-27; quota and price on its own object "Pull request checks": "One POST /pr-check call: one pull request reviewed. Reading a result with GET is not counted."): FREE 2 hard; PERUSE 1"""
+prc = json.load(open('/Users/dylanpulver/Repos/marketplace-gateway/docs/openapi/pr-check.json'))['info']['description']
 tb = json.load(open('/Users/dylanpulver/Repos/marketplace-gateway/docs/openapi/trade-balance.json'))['info']['description']
-mcp = open('/Users/dylanpulver/Repos/data-apis-mcp/README.md').read()
+mcp_main = lambda f: subprocess.run(['git', '-C', '/Users/dylanpulver/Repos/data-apis-mcp', 'show', 'origin/main:' + f], capture_output=True, text=True, check=True).stdout   # the published server, not the local checkout
+mcp = mcp_main('README.md')
 def pages(kind):
     return '\n\n'.join(open(f"docs/{t['slug']}/index.md").read() for t in tools if t['kind'] == kind)
 parts = {
  **{('api:' + t['slug']): (open(f"docs/{t['slug']}/index.md").read(),
-     [open(OPS).read(), 'trade-balance spec description:\n' + tb, pricing, 'MCP README (tool names):\n' + mcp,
+     [open(OPS).read(), 'trade-balance spec description:\n' + tb, 'pr-check spec description (its RapidAPI listing text, live):\n' + prc, pricing, 'MCP README (tool names):\n' + mcp,
       'Postman public workspace holds six collections (all but trade-balance): ' + json.load(open('tools.json'))['site']['postman'],
       'OpenAPI spec for this API (live on RapidAPI): server https://' + t['host'] + ', operations: ' + json.dumps({p: list(o) for p, o in json.load(open(f"/Users/dylanpulver/Repos/marketplace-gateway/docs/openapi/{t['example']}.json"))['paths'].items()}),
-      'The raw example output below came from exactly this request on 2026-12-26, which returned HTTP 200: POST https://' + t['host'] + t['path'] + ' with headers X-RapidAPI-Key, X-RapidAPI-Host: ' + t['host'] + ', Content-Type: application/json, and the example input as the JSON body.',
+      'The raw example output below came from exactly this request on ' + str((ex.get(t['example']) or {}).get('date')) + ', which returned HTTP 200: POST https://' + t['host'] + t['path'] + ' with headers X-RapidAPI-Key, X-RapidAPI-Host: ' + t['host'] + ', Content-Type: application/json, and the example input as the JSON body.',
       'Raw example output:\n' + json.dumps(ex.get(t['example']), ensure_ascii=False)])
     for t in tools if t['kind'] == 'api'},
- 'mcp': (pages('mcp'), [mcp, pricing, 'Official MCP registry: GET https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dylanpulver/data-apis-mcp returned 200 on 2026-12-26, signed out, with servers[0].server.name = io.github.dylanpulver/data-apis-mcp, version 0.1.0. Repo licence file: MIT. Links to pages on this same site (dylanpulver.github.io/<slug>/) are navigation and need no source.']),
+ 'mcp': (pages('mcp'), [mcp, pricing, 'MCP tools.json names: ' + ', '.join(x['name'] for x in json.loads(mcp_main('tools.json'))), 'Official MCP registry: GET https://registry.modelcontextprotocol.io/v0/servers?search=io.github.dylanpulver/data-apis-mcp returned 200 on 2026-12-26, signed out, with servers[0].server.name = io.github.dylanpulver/data-apis-mcp, version 0.1.0. Repo licence file: MIT. Links to pages on this same site (dylanpulver.github.io/<slug>/) are navigation and need no source.']),
  **{('actor:' + t['slug']): (open(f"docs/{t['slug']}/index.md").read(),
      ['Apify Store live API entry:\n' + json.dumps([{k: i.get(k) for k in ('name','title','description','currentPricingInfo')} for i in store if i['name'] == t['actor_id'].split('~')[1]], ensure_ascii=False, indent=1),
       'Apify listing readme (live build):\n' + open(f"{S}/readmes/{t['actor_id'].split('~')[1]}.md").read(),

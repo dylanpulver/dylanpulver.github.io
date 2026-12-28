@@ -9,4 +9,6 @@ the API specs, the MCP README and registry entry, and the raw outputs of the rea
 - Round 3 (all 13, final text): the six non-API pages PASS. The seven API pages FAIL on two missing sources only: the call path and POST method (from the API specs, now in the sources) and the link to our own MCP page (site navigation).
 - Round 4 (the seven API pages, same text): PASS.
 
+- Round 5 (December 27th, 2026; the new pull request checker page and the MCP page that now lists it): PASS on both, first try. Sources added: the checker's live RapidAPI listing text and pricing (free 2 checks a month, hard; US$1 a check), and the MCP README and tool names as published on GitHub main (the local checkout holds older work).
+
 The rounds' files are beside this one. To recheck after an edit: `python3 factcheck/run.py <round> <folder with the Apify readmes> [api|mcp|actor]`.
