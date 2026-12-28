@@ -1,6 +1,6 @@
 # dylanpulver.github.io
 
-Plain product pages for our data tools: seven REST APIs on RapidAPI, the MCP server data-apis-mcp, and five tools on the Apify Store.
+Plain product pages for our data tools: eight REST APIs on RapidAPI, the MCP server data-apis-mcp, and five tools on the Apify Store.
 
 - `tools.json`: the page text, taken from the live listings.
 - `examples/examples.json`: real inputs and outputs from calls and runs, trimmed.

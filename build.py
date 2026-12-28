@@ -49,6 +49,8 @@ def page_url(tool):
 
 
 def price_text(tool):
+    if tool.get("price_text"):
+        return tool["price_text"]
     if tool["kind"] == "api":
         return (f"Sold on RapidAPI: a free plan of 20 calls a month (hard limit), or US${tool['price']} a call "
                 f"on the pay-per-use plan. Get a key at {tool['rapidapi']} and send it in the X-RapidAPI-Key header.")
@@ -116,7 +118,7 @@ def jsonld(tool):
     }
     if tool["kind"] == "api":
         d["offers"] = {"@type": "Offer", "price": tool["price"], "priceCurrency": "USD",
-                       "description": "per call on the pay-per-use plan; free plan of 20 calls a month"}
+                       "description": tool.get("offer_note", "per call on the pay-per-use plan; free plan of 20 calls a month")}
         d["sameAs"] = [tool["rapidapi"]]
     elif tool["kind"] == "actor":
         d["sameAs"] = [tool["apify"]]

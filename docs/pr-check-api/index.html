@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pull Request Fix Checker API for GitHub (AI review): Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: `fixes`, `does_not_fix` or `unsure`, with reasons.</title>
+<meta name="description" content="An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and answers `fixes`, `does_not_fix` or `unsure`. It says `does_not_fix` when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.">
+<link rel="canonical" href="https://dylanpulver.github.io/pr-check-api/">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+p.tag{font-size:1.1rem;color:#444;margin-top:0}a{color:#0b57d0}
+pre{background:#f5f5f4;border:1px solid #e4e4e2;padding:.8rem;overflow:auto;font-size:.82rem;line-height:1.45;border-radius:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+ul.links li{margin:.25rem 0}nav{font-size:.9rem;margin-bottom:1.2rem}
+.price{background:#f0f6ff;border-left:3px solid #0b57d0;padding:.6rem .8rem}
+footer{margin-top:3rem;font-size:.85rem;color:#555;border-top:1px solid #e4e4e2;padding-top:1rem}
+table{border-collapse:collapse}td{padding:.2rem .6rem .2rem 0;vertical-align:top}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}p.tag{color:#bbb}a{color:#8ab4f8}
+pre{background:#1e1e1e;border-color:#333}.price{background:#16233a}footer{color:#aaa;border-color:#333}}
+</style>
+<link rel="alternate" type="text/markdown" href="https://dylanpulver.github.io/pr-check-api/index.md">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Pull Request Fix Checker API for GitHub (AI review)",
+ "description": "An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and answers `fixes`, `does_not_fix` or `unsure`. It says `does_not_fix` when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.",
+ "url": "https://dylanpulver.github.io/pr-check-api/",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Web",
+ "keywords": "pull request review API, GitHub pull request checker, AI code review API, does this PR fix the bug",
+ "offers": {
+  "@type": "Offer",
+  "price": "1",
+  "priceCurrency": "USD",
+  "description": "per checked pull request on the pay-per-use plan; free plan of 2 checks a month"
+ },
+ "sameAs": [
+  "https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review"
+ ]
+}
+</script>
+</head>
+<body>
+<nav><a href="https://dylanpulver.github.io/">All tools</a> · <a href="index.md">This page as Markdown</a></nav>
+<main>
+<h1>Pull Request Fix Checker API for GitHub (AI review)</h1>
+<p class="tag">Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: <code>fixes</code>, <code>does_not_fix</code> or <code>unsure</code>, with reasons.</p>
+<h2>What it does</h2>
+<p>An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and answers <code>fixes</code>, <code>does_not_fix</code> or <code>unsure</code>. It says <code>does_not_fix</code> when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.</p>
+<p>It reads the pull request&#x27;s title, the first 8,000 characters of its description, up to three issues in the same repository that the description links (up to 6,000 characters each), the patches GitHub supplies, and selected changed files and tests where space permits; some may be shortened or left out.</p>
+<p>The answer has a short summary, the claim it checked, one to five reasons with file and line where available, a specific input it believes would fail when it found one (not run), and the tests it examined. The row also lists the GitHub CI results available for the head commit; the reviewer does not see them, and nothing runs the tests.</p>
+<p>Read-only: it never comments, pushes or writes to the repository. Public repositories only. A pull request that changes more than 300 files, or whose review material does not fit the review&#x27;s space, is refused with a 422, and so is one with no readable patch.</p>
+<p>The call waits up to about 140 seconds. If the review is not done by then, the answer is 202 with a <code>runId</code>: GET <code>/pr-check?runId=...</code> every 30 seconds or so until it gives the review. Ten test runs took about 19 to 35 seconds.</p>
+<p>Tested on three real public pull requests on December 26th, 2026: dotnet/aspnetcore #67075 came back <code>does_not_fix</code>, naming the same gap the maintainers gave in their later revert; python/cpython #164496 came back <code>fixes</code>; grafana/grafana #123476 came back <code>does_not_fix</code>. Three is a small sample: treat the verdict as a careful second reader, not a final answer.</p>
+<h2>Example</h2>
+<p>A real call through RapidAPI on 2026-12-27.</p>
+<h3>Input</h3>
+<pre><code>{
+  &quot;pullRequest&quot;: &quot;https://github.com/grafana/grafana/pull/123476&quot;
+}</code></pre>
+<h3>Output</h3>
+<pre><code>{
+  &quot;count&quot;: 1,
+  &quot;results&quot;: [
+    {
+      &quot;pullRequest&quot;: &quot;https://github.com/grafana/grafana/pull/123476&quot;,
+      &quot;repo&quot;: &quot;grafana/grafana&quot;,
+      &quot;number&quot;: 123476,
+      &quot;title&quot;: &quot;Stars: Fix silent data loss from colliding synthetic dashboard_id values&quot;,
+      &quot;state&quot;: &quot;merged&quot;,
+      &quot;verdict&quot;: &quot;does_not_fix&quot;,
+      &quot;summary&quot;: &quot;The atomic counter removes the random offset but does not prevent duplicate synthetic IDs, so a star can still be silently dropped.&quot;,
+      &quot;claim&quot;: &quot;The PR claims to prevent silent star loss by guaranteeing that synthetic dashboard IDs are unique within a process.&quot;,
+      &quot;reasons&quot;: [
+        {
+          &quot;point&quot;: &quot;If the wall clock moves back one microsecond between inserts, the counter increment exactly cancels the clock change and both inserts get the same ID.&quot;,
+          &quot;file&quot;: &quot;pkg/services/star/starimpl/xorm_store.go&quot;,
+          &quot;line&quot;: 50
+        },
+        {
+          &quot;point&quot;: &quot;Even with a steady clock, a call can read the earlier timestamp but increment the counter second, producing the same sum as a concurrent call.&quot;,
+          &quot;file&quot;: &quot;pkg/services/star/starimpl/xorm_store.go&quot;,
+          &quot;line&quot;: 50
+        },
+        {
+          &quot;point&quot;: &quot;The synchronous assertion checks that two ordinary inserts are visible but does not force a clock rollback or a concurrent interleaving.&quot;,
+          &quot;file&quot;: &quot;pkg/storage/unified/migrations/testcases/stars.go&quot;,
+          &quot;line&quot;: 87
+        }
+      ],
+      &quot;brokenInput&quot;: &quot;With an empty star table and counter 0, call Add twice with UserID=1, OrgID=1, and DashboardID=0: first with DashboardUID=\&quot;dash-1\&quot; at UnixMicro=1700000000000001, then with DashboardUID=\&quot;dash-2\&quot; at UnixMicro=1700000000000000 after a clock rollback; both get dashboard_id=1700000000000002, so the second star is dropped.&quot;,
+      &quot;testsRead&quot;: [
+        {
+          &quot;file&quot;: &quot;pkg/storage/unified/migrations/testcases/stars.go&quot;,
+          &quot;checks&quot;: &quot;Setup immediately checks that each user has two stars, and Verify checks for both expected dashboard UIDs when the migrated resource should exist.&quot;,
+          &quot;provesFix&quot;: false
+        }
+      ],
+      &quot;testsChanged&quot;: [],
+      &quot;ciChecks&quot;: [],
+      &quot;ciChecksCut&quot;: false,
+      &quot;filesRead&quot;: [
+        &quot;pkg/services/star/starimpl/xorm_store.go&quot;,
+        &quot;pkg/storage/unified/migrations/testcases/stars.go&quot;
+      ],
+      &quot;filesCut&quot;: [],
+      &quot;filesLeftOut&quot;: [],
+      &quot;skipped&quot;: null,
+      &quot;model&quot;: &quot;gpt-6.2-sol&quot;,
+      &quot;checkedAt&quot;: &quot;2026-12-28T02:06:53.918Z&quot;
+    }
+  ],
+  &quot;source&quot;: &quot;Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge.&quot;
+}</code></pre>
+<h3>Call it</h3>
+<pre><code>curl -X POST &#x27;https://pull-request-fix-checker-for-github-ai-review.p.rapidapi.com/pr-check&#x27; \
+  -H &#x27;X-RapidAPI-Key: YOUR_RAPIDAPI_KEY&#x27; \
+  -H &#x27;X-RapidAPI-Host: pull-request-fix-checker-for-github-ai-review.p.rapidapi.com&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;pullRequest&quot;: &quot;https://github.com/grafana/grafana/pull/123476&quot;}&#x27;</code></pre>
+<h2>Price</h2>
+<p class="price">Sold on RapidAPI: a free plan of 2 checks a month (hard limit), or US$1 a check on the pay-per-use plan (each POST /pr-check is one check; reading a result with GET is not counted as a check). Get a key at https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review and send it in the X-RapidAPI-Key header.</p>
+<h2>Data source</h2>
+<p>Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge.</p>
+<h2>Where to get it</h2>
+<ul class="links">
+<li><a href="https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review">Buy and get a key on RapidAPI</a><br><code>https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review</code></li>
+<li><a href="https://dylanpulver.github.io/data-apis-mcp/">Use it from an AI assistant: the MCP server data-apis-mcp (tool <code>pr_check</code>)</a><br><code>https://dylanpulver.github.io/data-apis-mcp/</code></li>
+</ul>
+</main>
+<footer>Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt</footer>
+</body>
+</html>

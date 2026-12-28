@@ -1,16 +1,16 @@
 # data-apis-mcp (MCP server)
 
-> An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.
+> An MCP server that gives AI assistants the eight APIs above, using your own RapidAPI key.
 
 Page: https://dylanpulver.github.io/data-apis-mcp/
 
 ## What it does
 
-An MCP server that gives AI assistants seven public-data tools. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every API has a free Basic plan of 20 calls a month.
+An MCP server that gives AI assistants seven public-data tools and an AI review of GitHub pull requests. Each tool calls one API on RapidAPI with your own RapidAPI key, so calls are billed to your RapidAPI account. Every data API has a free Basic plan of 20 calls a month; the pull request checker's free plan has 2 checks a month, then US$1 a check.
 
 No dependencies: one file, Node 18 or newer. MIT licensed. Listed in the official MCP Registry as io.github.dylanpulver/data-apis-mcp.
 
-Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`.
+Tools: `screenshot_page`, `search_eu_tenders`, `search_contractor_licenses`, `domain_rank`, `search_sweden_jobs`, `wikipedia_pageviews`, `trade_balance`, `pr_check`, and `pr_check_result` (reads a review `pr_check` started but did not finish).
 
 Without `RAPIDAPI_KEY` set, each tool returns a short message with the page to subscribe on.
 
@@ -40,7 +40,7 @@ claude mcp add data-apis -e RAPIDAPI_KEY=your-rapidapi-key -- npx -y github:dyla
 
 ## Price
 
-The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every API has a free Basic plan of 20 calls a month (hard limit), and a pay-per-use plan priced per call on its page.
+The server is free (MIT). Each tool's calls are billed by RapidAPI to your own account: every data API has a free Basic plan of 20 calls a month (hard limit), the pull request checker 2 checks a month, and a pay-per-use plan priced per call on its page.
 
 ## Where to get it
 
@@ -61,6 +61,8 @@ The server is free (MIT). Each tool's calls are billed by RapidAPI to your own a
 - [Wikipedia Pageviews API (trends and spikes): page with an example](https://dylanpulver.github.io/wikipedia-pageviews-api/)
 - [Trade Balance by Country API (World Bank): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/trade-balance-by-country-world-bank)
 - [Trade Balance by Country API (World Bank): page with an example](https://dylanpulver.github.io/trade-balance-api/)
+- [Pull Request Fix Checker API for GitHub (AI review): key on RapidAPI](https://rapidapi.com/dylanryanpulver/api/pull-request-fix-checker-for-github-ai-review)
+- [Pull Request Fix Checker API for GitHub (AI review): page with an example](https://dylanpulver.github.io/pr-check-api/)
 
 ---
 Sold by dylanryanpulver on RapidAPI and dylanpulver on the Apify Store. Machine-readable list: https://dylanpulver.github.io/llms.txt

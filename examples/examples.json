@@ -470,5 +470,65 @@
     "status": "ok"
    }
   ]
+ },
+ "pr-check": {
+  "date": "2026-12-27",
+  "how": "call through RapidAPI",
+  "input": {
+   "pullRequest": "https://github.com/grafana/grafana/pull/123476"
+  },
+  "output": {
+   "count": 1,
+   "results": [
+    {
+     "pullRequest": "https://github.com/grafana/grafana/pull/123476",
+     "repo": "grafana/grafana",
+     "number": 123476,
+     "title": "Stars: Fix silent data loss from colliding synthetic dashboard_id values",
+     "state": "merged",
+     "verdict": "does_not_fix",
+     "summary": "The atomic counter removes the random offset but does not prevent duplicate synthetic IDs, so a star can still be silently dropped.",
+     "claim": "The PR claims to prevent silent star loss by guaranteeing that synthetic dashboard IDs are unique within a process.",
+     "reasons": [
+      {
+       "point": "If the wall clock moves back one microsecond between inserts, the counter increment exactly cancels the clock change and both inserts get the same ID.",
+       "file": "pkg/services/star/starimpl/xorm_store.go",
+       "line": 50
+      },
+      {
+       "point": "Even with a steady clock, a call can read the earlier timestamp but increment the counter second, producing the same sum as a concurrent call.",
+       "file": "pkg/services/star/starimpl/xorm_store.go",
+       "line": 50
+      },
+      {
+       "point": "The synchronous assertion checks that two ordinary inserts are visible but does not force a clock rollback or a concurrent interleaving.",
+       "file": "pkg/storage/unified/migrations/testcases/stars.go",
+       "line": 87
+      }
+     ],
+     "brokenInput": "With an empty star table and counter 0, call Add twice with UserID=1, OrgID=1, and DashboardID=0: first with DashboardUID=\"dash-1\" at UnixMicro=1700000000000001, then with DashboardUID=\"dash-2\" at UnixMicro=1700000000000000 after a clock rollback; both get dashboard_id=1700000000000002, so the second star is dropped.",
+     "testsRead": [
+      {
+       "file": "pkg/storage/unified/migrations/testcases/stars.go",
+       "checks": "Setup immediately checks that each user has two stars, and Verify checks for both expected dashboard UIDs when the migrated resource should exist.",
+       "provesFix": false
+      }
+     ],
+     "testsChanged": [],
+     "ciChecks": [],
+     "ciChecksCut": false,
+     "filesRead": [
+      "pkg/services/star/starimpl/xorm_store.go",
+      "pkg/storage/unified/migrations/testcases/stars.go"
+     ],
+     "filesCut": [],
+     "filesLeftOut": [],
+     "skipped": null,
+     "model": "gpt-6.2-sol",
+     "checkedAt": "2026-12-28T02:06:53.918Z"
+    }
+   ],
+   "source": "Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge."
+  }
  }
 }

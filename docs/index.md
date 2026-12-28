@@ -1,6 +1,6 @@
 # Data tools and APIs
 
-> Small, pay-per-use data tools: seven REST APIs sold on RapidAPI, one MCP server that puts those seven APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.
+> Small, pay-per-use data tools: eight REST APIs sold on RapidAPI (seven data APIs and a pull request fix checker), one MCP server that puts those eight APIs into AI assistants, and five tools sold on the Apify Store. Each page below says what the tool does, shows a real input and output, and gives the price and where to get it.
 
 ## REST APIs on RapidAPI
 
@@ -11,10 +11,11 @@
 - [Sweden Jobs API (Platsbanken)](https://dylanpulver.github.io/sweden-jobs-api/index.md): Live Swedish job ads from Platsbanken, the Swedish Public Employment Service's job board.
 - [Wikipedia Pageviews API (trends and spikes)](https://dylanpulver.github.io/wikipedia-pageviews-api/index.md): Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.
 - [Trade Balance by Country API (World Bank)](https://dylanpulver.github.io/trade-balance-api/index.md): External balance on goods and services (current USD) by country, newest years first.
+- [Pull Request Fix Checker API for GitHub (AI review)](https://dylanpulver.github.io/pr-check-api/index.md): Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: `fixes`, `does_not_fix` or `unsure`, with reasons.
 
 ## MCP server
 
-- [data-apis-mcp (MCP server)](https://dylanpulver.github.io/data-apis-mcp/index.md): An MCP server that gives AI assistants the seven public-data APIs above, using your own RapidAPI key.
+- [data-apis-mcp (MCP server)](https://dylanpulver.github.io/data-apis-mcp/index.md): An MCP server that gives AI assistants the eight APIs above, using your own RapidAPI key.
 
 ## Tools on the Apify Store
 
