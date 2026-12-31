@@ -1,12 +1,12 @@
 # Pull Request Fix Checker API for GitHub (AI review)
 
-> Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: `fixes`, `does_not_fix` or `unsure`, with reasons.
+> Send a public GitHub pull request URL. An AI reviewer lists points worth a look: reasons tied to files and named inputs the change may still get wrong.
 
 Page: https://dylanpulver.github.io/pr-check-api/
 
 ## What it does
 
-An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and answers `fixes`, `does_not_fix` or `unsure`. It says `does_not_fix` when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.
+An AI reviewer (OpenAI gpt-6.2-sol) reads a public GitHub pull request and lists points worth a look, with named inputs it believes the change may still get wrong. It also gives a label, `fixes`, `does_not_fix` or `unsure`, but in our 60-PR test the label alone did not tell good fixes from bad. It says `does_not_fix` when the change does not fix what it claims, breaks another input, has a test that passes for the wrong reason, or claims more than it does.
 
 It reads the pull request's title, the first 8,000 characters of its description, up to three issues in the same repository that the description links (up to 6,000 characters each), the patches GitHub supplies, and selected changed files and tests where space permits; some may be shortened or left out.
 
@@ -14,9 +14,9 @@ The answer has a short summary, the claim it checked, one to five reasons with f
 
 Read-only: it never comments, pushes or writes to the repository. Public repositories only. A pull request that changes more than 300 files, or whose review material does not fit the review's space, is refused with a 422, and so is one with no readable patch.
 
-The call waits up to about 140 seconds. If the review is not done by then, the answer is 202 with a `runId`: GET `/pr-check?runId=...` every 30 seconds or so until it gives the review. Ten test runs took about 19 to 35 seconds.
+The call waits up to about 140 seconds. If the review is not done by then, the answer is 202 with a `runId`: GET `/pr-check?runId=...` every 30 seconds or so while it returns 202. Ten test runs on Apify took about 19 to 35 seconds.
 
-Tested on three real public pull requests on December 26th, 2026: dotnet/aspnetcore #67075 came back `does_not_fix`, naming the same gap the maintainers gave in their later revert; python/cpython #164496 came back `fixes`; grafana/grafana #123476 came back `does_not_fix`. Three is a small sample: treat the verdict as a careful second reader, not a final answer.
+Tested on three real public pull requests on December 26th, 2026: dotnet/aspnetcore #67075 came back `does_not_fix`, naming the same gap the maintainers gave in their later revert; python/cpython #164496 came back `fixes`; grafana/grafana #123476 came back `does_not_fix`. On December 31st, 2026 we ran it on 60 more real pull requests, picked before any run: 30 later reverted and 30 still in place after 60 days. It said `does_not_fix` on 18 of the 30 reverted ones and also on 18 of the 30 good ones, so the label alone does not tell a bad fix from a good one. The detail holds up better: on 16 of its 18 catches among the reverted ones, the problem it named matched the revert's own reason, fully or in part. Use the answer as a list of points worth a look, never as a merge button.
 
 ## Example
 
@@ -84,7 +84,7 @@ Output:
       "checkedAt": "2026-12-28T02:06:53.918Z"
     }
   ],
-  "source": "Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge."
+  "source": "Public pull request data and file contents from GitHub. The answer is an AI review (OpenAI gpt-6.2-sol): check the cited lines and named inputs yourself before you merge."
 }
 ```
 
@@ -104,7 +104,7 @@ Sold on RapidAPI: a free plan of 2 checks a month (hard limit), or US$1 a check 
 
 ## Data source
 
-Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge.
+Public pull request data and file contents from GitHub. The answer is an AI review (OpenAI gpt-6.2-sol): check the cited lines and named inputs yourself before you merge.
 
 ## Where to get it
 
