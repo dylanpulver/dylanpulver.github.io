@@ -11,7 +11,7 @@
 - [Sweden Jobs API (Platsbanken)](https://dylanpulver.github.io/sweden-jobs-api/index.md): Live Swedish job ads from Platsbanken, the Swedish Public Employment Service's job board.
 - [Wikipedia Pageviews API (trends and spikes)](https://dylanpulver.github.io/wikipedia-pageviews-api/index.md): Daily human Wikipedia pageviews for up to 10 articles a call, with 7-day and 30-day change.
 - [Trade Balance by Country API (World Bank)](https://dylanpulver.github.io/trade-balance-api/index.md): External balance on goods and services (current USD) by country, newest years first.
-- [Pull Request Fix Checker API for GitHub (AI review)](https://dylanpulver.github.io/pr-check-api/index.md): Send a public GitHub pull request URL. An AI reviewer says whether the change fixes what it claims: `fixes`, `does_not_fix` or `unsure`, with reasons.
+- [Pull Request Fix Checker API for GitHub (AI review)](https://dylanpulver.github.io/pr-check-api/index.md): Send a public GitHub pull request URL. An AI reviewer lists points worth a look: reasons tied to files and named inputs the change may still get wrong.
 
 ## MCP server
 

@@ -528,7 +528,7 @@
      "checkedAt": "2026-12-28T02:06:53.918Z"
     }
    ],
-   "source": "Public pull request data and file contents from GitHub. The verdict is an AI review (OpenAI gpt-6.2-sol): check the cited lines before you merge."
+   "source": "Public pull request data and file contents from GitHub. The answer is an AI review (OpenAI gpt-6.2-sol): check the cited lines and named inputs yourself before you merge."
   }
  }
 }
